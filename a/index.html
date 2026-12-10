@@ -76,6 +76,38 @@ a[style*="aspect-ratio:4 / 3"]:hover img{transform:scale(1.05)}
 .soc{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(242,232,211,.12);color:#F2E8D3;transition:background-color 200ms cubic-bezier(.23,1,.32,1),color 200ms cubic-bezier(.23,1,.32,1),transform 160ms cubic-bezier(.23,1,.32,1)}
 .soc:active{transform:scale(.95)}
 @media (hover:hover) and (pointer:fine){.soc:hover{background:#F2E8D3;color:#5C1A25;text-decoration:none}}
+
+/* mobile */
+.mm{display:none;position:relative}
+.mm summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;border:1.5px solid rgba(242,232,211,.8);color:#F2E8D3;font-size:16px;font-weight:500;-webkit-tap-highlight-color:transparent;transition:background-color 200ms cubic-bezier(.23,1,.32,1)}
+.mm summary::-webkit-details-marker{display:none}
+.mm[open] summary{background:#F2E8D3;color:#5C1A25}
+.mm summary:active{transform:scale(.97)}
+.mm div{position:absolute;right:0;top:54px;z-index:20;width:min(300px,calc(100vw - 40px));padding:10px;border-radius:24px;background:#5C1A25;box-shadow:0 16px 40px rgba(43,27,26,.35);display:flex;flex-direction:column;gap:2px;color:#F2E8D3}
+.mm div a{display:block;padding:14px 16px;border-radius:14px;font-size:18px}
+.mm div a.btn{margin-top:6px;text-align:center;background:#F2E8D3;color:#5C1A25;font-weight:500}
+@media (max-width:900px){
+#top>header nav{display:none!important}.mm{display:block}
+#top>header{justify-content:space-between!important;flex-wrap:nowrap!important}
+.hs::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,27,26,.75) 0%,rgba(43,27,26,.5) 55%,rgba(43,27,26,.3) 100%)}
+.hs>div[style*="z-index:2"]{padding-top:28px!important}
+}
+@media (max-width:620px){
+section[id]:not(#top){padding-top:56px!important}
+#ways,#media{padding-bottom:64px!important}
+.tp{padding:24px}
+.pt{min-height:120px;gap:20px;font-size:20px;padding:20px}
+#pfp div[style*="padding:28px 32px"],#pfp dl{padding:22px!important}
+#pfp dl{grid-template-columns:1fr!important;gap:2px 0!important}
+#pfp dd{margin-bottom:12px!important}
+#pfp dd:last-child{margin-bottom:0!important}
+#top>header{padding-top:14px!important}
+footer{padding-top:56px!important}
+}
+@media (pointer:coarse){
+a[style*="border-bottom:1px solid"]{padding-top:14px!important;padding-bottom:14px!important}
+footer a[style*="display:block"],footer a[style*="display:flex"]{padding:10px 0!important}
+}
 </style>
 
 </head>
@@ -149,6 +181,9 @@ a[style*="aspect-ratio:4 / 3"]:hover img{transform:scale(1.05)}
 <a href="#contact" style="padding:12px 0">Contact</a>
 <a href="#pfp" class="btn" style="background:#F2E8D3;color:#5C1A25;padding:12px 22px;border-radius:999px;font-weight:500">Reserve your place</a>
 </nav>
+<details class="mm"><summary>Menu</summary><div>
+<a href="#about">About</a><a href="#ways">Programmes</a><a href="#prototypes">Prototypes</a><a href="#media">Media</a><a href="#contact">Contact</a><a href="#pfp" class="btn">Reserve your place</a>
+</div></details>
 </header>
 
 <div style="position:absolute;z-index:4;left:clamp(20px,5vw,72px);bottom:56px;width:min(420px,calc(100% - 40px));display:flex;flex-direction:column;gap:12px;color:#F2E8D3">
@@ -326,6 +361,7 @@ a[style*="aspect-ratio:4 / 3"]:hover img{transform:scale(1.05)}
 <script>
 (function(){var p=document.getElementById('pill');if(!p)return;var h=document.getElementById('top');
 function f(){var on=window.scrollY>(h?h.offsetHeight*0.6:400);p.classList.toggle('on',on);p.setAttribute('aria-hidden',on?'false':'true');p.querySelectorAll('a').forEach(function(a){if(on)a.removeAttribute('tabindex');else a.setAttribute('tabindex','-1')})}
+document.querySelectorAll('.mm a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').removeAttribute('open')})});
 window.addEventListener('scroll',f,{passive:true});f()})();
 </script>
 </body>
