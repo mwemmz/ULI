@@ -35,6 +35,14 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 @media (hover:hover) and (pointer:fine){.tp:hover{background:#FBF4E3}}
 @media (max-width:1180px){.tpg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.tpg{grid-template-columns:minmax(0,1fr)}}
+#pill{position:fixed;top:14px;left:50%;z-index:50;width:min(980px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:8px 24px;padding:8px 8px 8px 22px;background:rgba(92,26,37,.94);color:#F2E8D3;border-radius:999px;box-shadow:0 8px 28px rgba(43,27,26,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transform:translate(-50%,-140%);opacity:0;visibility:hidden;transition:transform 320ms cubic-bezier(.23,1,.32,1),opacity 200ms cubic-bezier(.23,1,.32,1),visibility 0s linear 320ms}
+#pill.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition-delay:0s}
+#pill nav{display:flex;align-items:center;gap:0 6px;font-size:16px}
+#pill nav a{padding:10px 14px;border-radius:999px;transition:background-color 200ms cubic-bezier(.23,1,.32,1)}
+#pill .btn{white-space:nowrap;background:#F2E8D3;color:#5C1A25;font-weight:500;padding:11px 22px;margin-left:6px}
+@media (hover:hover) and (pointer:fine){#pill nav a:not(.btn):hover{background:rgba(242,232,211,.14)}}
+@media (max-width:900px){#pill nav a:not(.btn){display:none}#pill{padding-left:18px}#pill .btn{padding:10px 18px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){#pill{transition:none}}
 </style>
 
 </head>
@@ -270,5 +278,21 @@ No. 55, Munali Road, Chudleigh, Lusaka, Zambia<br>
 
 </div>
 
+<div id="pill" aria-hidden="true">
+<a href="#top" tabindex="-1" style="display:block"><img src="/img/logo.png" alt="Ubuntu.Lab Institute" style="display:block;height:34px;width:auto"></a>
+<nav>
+<a href="#about" tabindex="-1">About</a>
+<a href="#ways" tabindex="-1">Programmes</a>
+<a href="#prototypes" tabindex="-1">Prototypes</a>
+<a href="#media" tabindex="-1">Media</a>
+<a href="#contact" tabindex="-1">Contact</a>
+<a href="#pfp" class="btn" tabindex="-1">Reserve your place</a>
+</nav>
+</div>
+<script>
+(function(){var p=document.getElementById('pill');if(!p)return;var h=document.getElementById('top');
+function f(){var on=window.scrollY>(h?h.offsetHeight*0.6:400);p.classList.toggle('on',on);p.setAttribute('aria-hidden',on?'false':'true');p.querySelectorAll('a').forEach(function(a){if(on)a.removeAttribute('tabindex');else a.setAttribute('tabindex','-1')})}
+window.addEventListener('scroll',f,{passive:true});f()})();
+</script>
 </body>
 </html>
