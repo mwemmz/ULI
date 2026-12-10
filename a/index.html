@@ -43,6 +43,36 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 @media (hover:hover) and (pointer:fine){#pill nav a:not(.btn):hover{background:rgba(242,232,211,.14)}}
 @media (max-width:900px){#pill nav a:not(.btn){display:none}#pill{padding-left:18px}#pill .btn{padding:10px 18px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){#pill{transition:none}}
+
+.ptg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.pt{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:44px;min-height:210px;padding:24px;border-radius:24px;background:var(--c);color:#F2E8D3;font-size:23px;font-weight:600;letter-spacing:-.02em;line-height:1.2;transition:transform 260ms cubic-bezier(.23,1,.32,1),box-shadow 260ms cubic-bezier(.23,1,.32,1)}
+.pt::before{content:"";position:absolute;right:-70px;top:-70px;width:210px;height:210px;border-radius:50%;background:rgba(242,232,211,.12);box-shadow:0 0 0 24px rgba(242,232,211,.08),0 0 0 48px rgba(242,232,211,.05);transition:transform 500ms cubic-bezier(.23,1,.32,1)}
+.pa{position:relative;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(242,232,211,.75);display:grid;place-items:center;transition:background-color 200ms cubic-bezier(.23,1,.32,1),color 200ms cubic-bezier(.23,1,.32,1)}
+.pt>span:last-child{position:relative}
+.pt:active{transform:scale(.98)}
+@media (max-width:1180px){.ptg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.ptg{grid-template-columns:minmax(0,1fr)}}
+/* hover and press feedback */
+.btn{transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 200ms cubic-bezier(.23,1,.32,1),color 200ms cubic-bezier(.23,1,.32,1)!important}
+.tpl,a[style*="border:1.5px solid #5C1A25"],a[style*="border-bottom:1px solid"],.nx,.tp,footer a{transition:background-color 200ms cubic-bezier(.23,1,.32,1),color 200ms cubic-bezier(.23,1,.32,1),border-color 200ms cubic-bezier(.23,1,.32,1),transform 200ms cubic-bezier(.23,1,.32,1),box-shadow 200ms cubic-bezier(.23,1,.32,1)}
+.tpl:active,a[style*="border:1.5px solid #5C1A25"]:active{transform:scale(.97)}
+a[style*="aspect-ratio:4 / 3"] img{transition:transform 600ms cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){
+.pt:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(43,27,26,.22)}
+.pt:hover::before{transform:scale(1.25)}
+.pt:hover .pa{background:#F2E8D3;color:var(--c)}
+.tp:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(43,27,26,.12)}
+.tp:hover .tpl{background:#5C1A25;color:#F2E8D3}
+.tpl:hover,a[style*="border:1.5px solid #5C1A25"]:hover{background:#5C1A25!important;color:#F2E8D3!important}
+a.btn[style*="background:#F2E8D3"]:hover{background:#fff!important}
+a.btn[style*="background:#5C1A25"]:hover{background:#7E2535!important}
+a[style*="border-bottom:1px solid #5C1A25"]:hover{color:#A71D26!important;border-color:#A71D26!important}
+a[style*="rgba(242,232,211,.6)"]:hover{border-color:#F2E8D3!important}
+header nav a:not(.btn):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.nx:hover{background:#fff!important;transform:translateY(-3px)}
+footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+a[style*="aspect-ratio:4 / 3"]:hover img{transform:scale(1.05)}
+}
 </style>
 
 </head>
@@ -192,7 +222,7 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 <div style="max-width:1296px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
 <h2 class="d" style="font-size:clamp(30px,3.4vw,48px);line-height:1.1;color:#5C1A25">Learning in action</h2>
 <p style="font-size:18px;line-height:1.6;margin:0;max-width:600px">Prototypes are small, practical tests of an idea, grouped by the area of life they work on.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px"><a href="https://ubuntulabinstitute.com/health-well-being/" class="btn" style="background:#F2E8D3;color:#5C1A25;border-radius:16px;padding:22px 24px;font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.2">Health & Well-being</a><a href="https://ubuntulabinstitute.com/education-learning/" class="btn" style="background:#F2E8D3;color:#5C1A25;border-radius:16px;padding:22px 24px;font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.2">Education / Learning</a><a href="https://ubuntulabinstitute.com/economic-empowerment/" class="btn" style="background:#F2E8D3;color:#5C1A25;border-radius:16px;padding:22px 24px;font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.2">Economic Empowerment</a><a href="https://ubuntulabinstitute.com/environment-nature/" class="btn" style="background:#F2E8D3;color:#5C1A25;border-radius:16px;padding:22px 24px;font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.2">Environment / Nature</a></div>
+<div class="ptg"><a href="https://ubuntulabinstitute.com/health-well-being/" class="pt" style="--c:#A71D26"><span class="pa"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14L14 4M6 4h8v8"/></svg></span><span>Health &amp; Well-being</span></a><a href="https://ubuntulabinstitute.com/education-learning/" class="pt" style="--c:#7A3A00"><span class="pa"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14L14 4M6 4h8v8"/></svg></span><span>Education / Learning</span></a><a href="https://ubuntulabinstitute.com/economic-empowerment/" class="pt" style="--c:#B5481A"><span class="pa"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14L14 4M6 4h8v8"/></svg></span><span>Economic Empowerment</span></a><a href="https://ubuntulabinstitute.com/environment-nature/" class="pt" style="--c:#756219"><span class="pa"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14L14 4M6 4h8v8"/></svg></span><span>Environment / Nature</span></a></div>
 <div><a href="https://ubuntulabinstitute.com/prototypes/" style="display:inline-block;border-bottom:1px solid #5C1A25;color:#5C1A25;font-size:17px;font-weight:500;padding:12px 0">See all prototypes</a></div>
 </div>
 </section>
