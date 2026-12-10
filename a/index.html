@@ -73,6 +73,9 @@ header nav a:not(.btn):hover{text-decoration:underline;text-decoration-thickness
 footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 a[style*="aspect-ratio:4 / 3"]:hover img{transform:scale(1.05)}
 }
+.soc{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(242,232,211,.12);color:#F2E8D3;transition:background-color 200ms cubic-bezier(.23,1,.32,1),color 200ms cubic-bezier(.23,1,.32,1),transform 160ms cubic-bezier(.23,1,.32,1)}
+.soc:active{transform:scale(.95)}
+@media (hover:hover) and (pointer:fine){.soc:hover{background:#F2E8D3;color:#5C1A25;text-decoration:none}}
 </style>
 
 </head>
@@ -277,33 +280,34 @@ a[style*="aspect-ratio:4 / 3"]:hover img{transform:scale(1.05)}
 </div>
 </section>
 
-<footer id="contact" style="background:#5C1A25;color:#E8D9BC;padding:72px clamp(20px,5vw,72px) 40px">
-<div style="max-width:1296px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px 72px;justify-content:space-between">
-<div style="flex:1 1 260px;min-width:0">
-<img src="/img/logo.png" alt="Ubuntu.Lab Institute" style="display:block;height:64px;width:auto">
-</div>
-<div style="flex:1 1 260px;min-width:0;font-size:17px;line-height:1.7">
-<h3 class="d" style="font-size:20px;color:#F2E8D3;margin-bottom:10px">Contact</h3>
-No. 55, Munali Road, Chudleigh, Lusaka, Zambia<br>
-<a href="mailto:info@ubuntulabinstitute.com" style="text-decoration:underline;text-underline-offset:4px">info@ubuntulabinstitute.com</a><br>
-+260765337457
-</div>
-<div style="flex:1 1 200px;min-width:0;font-size:17px;line-height:1.7">
-<h3 class="d" style="font-size:20px;color:#F2E8D3;margin-bottom:10px">Quick links</h3>
+<footer id="contact" style="background:#5C1A25;color:#E8D9BC;padding:72px clamp(20px,5vw,72px) 36px">
+<div style="max-width:1296px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:40px 56px">
+<div style="font-size:17px;line-height:1.7">
+<h3 class="d" style="font-size:20px;line-height:1.2;color:#F2E8D3;margin-bottom:14px">Quick links</h3>
 <a href="https://ubuntulabinstitute.com/programmes-copy/" style="display:block;padding:4px 0">Programmes</a>
 <a href="https://ubuntulabinstitute.com/prototypes/" style="display:block;padding:4px 0">Prototypes</a>
 <a href="https://ubuntulabinstitute.com/newsletter/" style="display:block;padding:4px 0">Newsletter</a>
 <a href="https://ubuntulabinstitute.com/refund-and-cancellation-policy/" style="display:block;padding:4px 0">Refund and cancellation policy</a>
 </div>
-<div style="flex:1 1 200px;min-width:0;font-size:17px;line-height:1.7">
-<h3 class="d" style="font-size:20px;color:#F2E8D3;margin-bottom:10px">Follow us</h3>
-<a href="https://www.facebook.com/Ubuntu.Lab.Institute" style="display:block;padding:4px 0">Facebook</a>
-<a href="https://www.linkedin.com/company/ubuntu-lab-institute/" style="display:block;padding:4px 0">LinkedIn</a>
-<a href="https://www.youtube.com/@UbuntuLabInstitute" style="display:block;padding:4px 0">YouTube</a>
-<a href="https://x.com/Ubuntu_Labs" style="display:block;padding:4px 0">X</a>
+<div style="font-size:17px;line-height:1.6">
+<h3 class="d" style="font-size:20px;line-height:1.2;color:#F2E8D3;margin-bottom:14px">Contact</h3>
+<div style="display:flex;flex-direction:column;gap:14px">
+<a href="mailto:info@ubuntulabinstitute.com" style="display:flex;gap:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:4px;color:#D9C7A4"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>info@ubuntulabinstitute.com</span></a>
+<a href="tel:+260765337457" style="display:flex;gap:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:4px;color:#D9C7A4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+260 765 337 457</span></a>
+<div style="display:flex;gap:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:4px;color:#D9C7A4"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>No. 55, Munali Road, Chudleigh, Lusaka, Zambia</span></div>
 </div>
 </div>
-<p style="max-width:1296px;margin:48px auto 0;font-size:15px;color:#D9C7A4">© 2026 Ubuntu.Lab Institute</p>
+<div>
+<h3 class="d" style="font-size:20px;line-height:1.2;color:#F2E8D3;margin-bottom:14px">Connect</h3>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="https://www.facebook.com/Ubuntu.Lab.Institute" class="soc" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="https://www.linkedin.com/company/ubuntu-lab-institute/" class="soc" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://www.youtube.com/@UbuntuLabInstitute" class="soc" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a><a href="https://x.com/Ubuntu_Labs" class="soc" aria-label="X"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M18 3h3l-7.5 8.6L22 21h-6.5l-5-6.3L5 21H2l8-9.2L2 3h6.6l4.5 5.8z"/></svg></a>
+</div>
+</div>
+</div>
+<div style="max-width:1296px;margin:48px auto 0;padding-top:28px;border-top:1px solid rgba(232,217,188,.22);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;font-size:15px;color:#D9C7A4">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px"><img src="/img/logo.png" alt="Ubuntu.Lab Institute" style="display:block;height:36px;width:auto"><p style="margin:0">© 2026 Ubuntu.Lab Institute</p></div>
+<p style="margin:0">Developed by DP Tech</p>
+</div>
 </footer>
 
 </div>
