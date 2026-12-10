@@ -29,6 +29,12 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.hs,.hc,.hg{animation:none}.hs1,.hc1{opacity:1;visibility:visible}.hg1{opacity:1}}
 @media (max-width:1000px){.nx{display:none!important}}
 @media (max-width:900px){#top>header{position:relative!important}.hs{padding-top:0}}
+.tpg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.tp{display:flex;flex-direction:column;gap:14px;align-items:flex-start;background:#F2E8D3;border-radius:24px;padding:32px;transition:background-color 200ms cubic-bezier(.23,1,.32,1)}
+.tpl{display:inline-block;padding:13px 26px;border-radius:999px;border:1.5px solid #5C1A25;color:#5C1A25;font-size:17px;font-weight:500;white-space:nowrap;margin-top:6px}
+@media (hover:hover) and (pointer:fine){.tp:hover{background:#FBF4E3}}
+@media (max-width:1180px){.tpg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.tpg{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 </head>
@@ -45,7 +51,7 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 <div style="position:relative;z-index:2;max-width:760px;padding:130px clamp(20px,5vw,72px) 170px;color:#F2E8D3">
 <h1 class="d" style="font-size:clamp(44px,6.2vw,88px);line-height:1.05;max-width:7.4em;text-wrap:balance">I am because you are.</h1>
 <p style="font-size:20px;line-height:1.55;margin:26px 0 0;max-width:520px">People, communities and the living world depend on one another. Ubuntu.Lab helps leaders learn from that.</p>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:34px"><a href="#pfp" class="btn" style="display:inline-block;background:#F2E8D3;color:#5C1A25;padding:15px 28px;border-radius:999px;font-weight:500;font-size:17px;white-space:nowrap">Reserve your place</a><a href="#ways" style="font-size:17px;padding:12px 0;border-bottom:1px solid rgba(242,232,211,.6)">See how to take part</a></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:34px"><a href="#pfp" class="btn" style="display:inline-block;background:#F2E8D3;color:#5C1A25;padding:15px 28px;border-radius:999px;font-weight:500;font-size:17px;white-space:nowrap">Reserve your place</a><a href="#take-part" style="font-size:17px;padding:12px 0;border-bottom:1px solid rgba(242,232,211,.6)">See how to take part</a></div>
 </div>
 </div>
 <div class="hs hs2">
@@ -114,6 +120,13 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 <span style="font-size:16px;line-height:1.5">14 to 17 March 2027, Nairobi</span>
 <span style="font-size:16px;font-weight:500;color:#5C1A25">Read the details</span>
 </a>
+</section>
+
+<section id="take-part" style="background:#E8D9BC;padding:88px clamp(20px,5vw,72px) 0">
+<div style="max-width:1296px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+<h2 class="d" style="font-size:clamp(30px,3.4vw,48px);line-height:1.1;color:#5C1A25">Four ways to take part</h2>
+<div class="tpg"><a href="#pfp" class="tp"><h3 class="d" style="font-size:26px;line-height:1.2;color:#5C1A25">Presencing Foundation Programme</h3><p style="margin:0;font-size:18px;line-height:1.6;flex:1">Listen deeply, learn with others and explore practical responses to challenges.</p><span class="tpl">Reserve your place</span></a><a href="#ways" class="tp"><h3 class="d" style="font-size:26px;line-height:1.2;color:#5C1A25">Master Classes</h3><p style="margin:0;font-size:18px;line-height:1.6;flex:1">Sessions with alumni and guest speakers on putting Ubuntu into practice.</p><span class="tpl">See Master Classes</span></a><a href="#prototypes" class="tp"><h3 class="d" style="font-size:26px;line-height:1.2;color:#5C1A25">Prototypes</h3><p style="margin:0;font-size:18px;line-height:1.6;flex:1">Small, practical tests of an idea. Teams try it, listen to feedback and adapt before they expand.</p><span class="tpl">See prototypes</span></a><a href="#people" class="tp"><h3 class="d" style="font-size:26px;line-height:1.2;color:#5C1A25">Community</h3><p style="margin:0;font-size:18px;line-height:1.6;flex:1">Alumni, coordinators and partners across Africa who keep learning together.</p><span class="tpl">Meet the community</span></a></div>
+</div>
 </section>
 
 <section id="about" style="background:#E8D9BC;padding:96px clamp(20px,5vw,72px) 88px">
