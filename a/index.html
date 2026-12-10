@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ubuntu.Lab Institute homepage, option A</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}[id]{scroll-margin-top:12px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:#2B1B1A;background:#E8D9BC}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.d{font-family:Poppins,system-ui,sans-serif;font-weight:600;letter-spacing:-.035em;margin:0}
+.sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fade 32s infinite}
+.t{grid-area:1/1;animation:fade 32s infinite}
+.c{position:absolute;left:24px;right:24px;top:0;height:52px;display:flex;align-items:center;animation:fade 32s infinite;font-size:15px;color:#4A3A31}
+.g{flex:1;height:3px;background:#5C1A25;animation:seg 32s infinite}
+.row:hover h3{text-decoration:underline;text-underline-offset:6px}
+.btn{transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.btn:active{transform:scale(.97)}
+.rise{animation:rise 700ms cubic-bezier(.23,1,.32,1) both}
+.r2{animation-delay:80ms}.r3{animation-delay:160ms}
+.s2,.s3,.s4,.t2,.t3,.t4,.c2,.c3,.c4{opacity:0;visibility:hidden}.g2,.g3,.g4{opacity:.25}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.s2,.t2,.c2,.g2{animation-delay:8s}.s3,.t3,.c3,.g3{animation-delay:16s}.s4,.t4,.c4,.g4{animation-delay:24s}
+@keyframes fade{0%{opacity:0;visibility:hidden}3%{opacity:1;visibility:visible}25%{opacity:1;visibility:visible}29%{opacity:0;visibility:hidden}100%{opacity:0;visibility:hidden}}
+@keyframes seg{0%{opacity:.3}3%{opacity:1}25%{opacity:1}29%{opacity:.3}100%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none}.sl,.t,.c,.g{animation:none}.s1,.t1,.c1{opacity:1;visibility:visible}.g1{opacity:1}}
+@media (max-width:1000px){.nx{position:relative!important;right:auto!important;bottom:auto!important;margin:0 clamp(20px,5vw,72px) 96px;z-index:2}}
+@media (max-width:900px){#top>header{position:relative!important}#top>div[style*='max-width:760px']{padding-top:32px!important;padding-bottom:40px!important}}
+</style>
+
+</head>
+<body>
+
+<div id="page" style="width:100%">
+
+<section id="top" style="position:relative;min-height:780px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#2B1B1A">
+<img src="/img/savanna.jpg" alt="An acacia tree silhouetted against a soft sunset over the African savanna" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 45%">
+<div style="position:absolute;inset:0;background:rgba(43,27,26,.08)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,27,26,.55) 0%,rgba(43,27,26,.3) 40%,rgba(43,27,26,0) 78%)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,27,26,.55) 0%,rgba(43,27,26,0) 48%)"></div>
+
+<header style="position:absolute;top:0;left:0;right:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding:18px clamp(20px,5vw,72px)">
+<a href="#top" style="display:block"><img src="/img/logo.png" alt="Ubuntu.Lab Institute" style="display:block;height:44px;width:auto"></a>
+<nav style="display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;font-size:17px;color:#F2E8D3">
+<a href="#about" style="padding:12px 0">About</a>
+<a href="#ways" style="padding:12px 0">Programmes</a>
+<a href="#ways" style="padding:12px 0">Prototypes</a>
+<a href="#media" style="padding:12px 0">Media</a>
+<a href="#contact" style="padding:12px 0">Contact</a>
+<a href="#pfp" class="btn" style="background:#F2E8D3;color:#5C1A25;padding:12px 22px;border-radius:999px;font-weight:500">Reserve your place</a>
+</nav>
+</header>
+
+<div style="position:relative;z-index:2;max-width:760px;padding:130px clamp(20px,5vw,72px) 150px;color:#F2E8D3">
+<h1 class="d rise" style="font-size:clamp(44px,6.2vw,88px);line-height:1.05;max-width:7.4em;text-wrap:balance">I am because you are.</h1>
+<p class="rise r2" style="font-size:20px;line-height:1.55;margin:26px 0 0;max-width:520px">People, communities and the living world depend on one another. Ubuntu.Lab helps leaders learn from that.</p>
+<div class="rise r3" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:34px">
+<a href="#pfp" class="btn" style="background:#F2E8D3;color:#5C1A25;padding:15px 28px;border-radius:999px;font-weight:500;font-size:17px">Reserve your place</a>
+<a href="#ways" style="font-size:17px;padding:12px 0;border-bottom:1px solid rgba(242,232,211,.6)">See how to take part</a>
+</div>
+</div>
+<a href="#pfp" class="nx" style="position:absolute;z-index:3;right:clamp(20px,5vw,72px);bottom:104px;max-width:320px;padding:22px 26px;border-radius:24px;background:rgba(242,232,211,.94);color:#2B1B1A;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:15px;color:#5A4A40">Next programme</span>
+<span class="d" style="font-size:22px;line-height:1.2;color:#5C1A25">Presencing Foundation Programme 2027</span>
+<span style="font-size:16px;line-height:1.5">14 to 17 March 2027, Nairobi</span>
+<span style="font-size:16px;font-weight:500;color:#5C1A25">Read the details</span>
+</a>
+</section>
+
+<section id="highlights" style="position:relative;z-index:3;margin-top:-56px;background:#F2E8D3;border-radius:48px 48px 0 0;overflow:hidden">
+<div style="display:flex;flex-wrap:wrap;align-items:stretch;max-width:1600px;margin:0 auto">
+<div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:32px;padding:72px clamp(20px,5vw,72px) 64px">
+<div style="display:grid">
+<div class="t t1"><h2 class="d" style="font-size:clamp(30px,3.4vw,48px);line-height:1.1;color:#5C1A25">A community of possibility.</h2><p style="font-size:18px;line-height:1.6;margin:20px 0 0;max-width:480px">Ubuntu.Lab brings African change-makers together to learn deeply, lead differently and turn possibility into action.</p><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:28px"><a href="#media" class="btn" style="background:#5C1A25;color:#F2E8D3;padding:15px 28px;border-radius:999px;font-weight:500;font-size:17px;white-space:nowrap">Meet the community</a></div></div><div class="t t2"><h2 class="d" style="font-size:clamp(30px,3.4vw,48px);line-height:1.1;color:#5C1A25">A deeper way to lead change.</h2><p style="font-size:18px;line-height:1.6;margin:20px 0 0;max-width:480px">Presencing Foundation Programme 2027. Explore Theory U and Ubuntu Philosophy 2.0 in Nairobi, 14 to 17 March.</p><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:28px"><a href="#pfp" class="btn" style="background:#5C1A25;color:#F2E8D3;padding:15px 28px;border-radius:999px;font-weight:500;font-size:17px;white-space:nowrap">Reserve your place</a><a href="#pfp" style="font-size:17px;padding:12px 0;border-bottom:1px solid #5C1A25;color:#5C1A25">See fees and accommodation</a></div></div><div class="t t3"><h2 class="d" style="font-size:clamp(30px,3.4vw,48px);line-height:1.1;color:#5C1A25">Small beginnings. Shared possibility.</h2><p style="font-size:18px;line-height:1.6;margin:20px 0 0;max-width:480px">From community libraries to spaces for healing, see how participants turn learning into practical experiments.</p><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:28px"><a href="#ways" class="btn" style="background:#5C1A25;color:#F2E8D3;padding:15px 28px;border-radius:999px;font-weight:500;font-size:17px;white-space:nowrap">Explore the prototypes</a></div></div><div class="t t4"><h2 class="d" style="font-size:clamp(30px,3.4vw,48px);line-height:1.1;color:#5C1A25">Conversations that move us forward.</h2><p style="font-size:18px;line-height:1.6;margin:20px 0 0;max-width:480px">Keep your practice alive with Deep Conversations, a bi-monthly master class for practitioners and facilitators.</p><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:28px"><a href="#ways" class="btn" style="background:#5C1A25;color:#F2E8D3;padding:15px 28px;border-radius:999px;font-weight:500;font-size:17px;white-space:nowrap">Discover the Master Class</a></div></div>
+</div>
+<div style="display:flex;gap:8px;max-width:360px"><span class="g g1"></span><span class="g g2"></span><span class="g g3"></span><span class="g g4"></span></div>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#5A4A40;max-width:440px">The African regional expression of the Presencing Institute's u-school.</p>
+</div>
+<div style="flex:1.1 1 520px;min-width:0;display:flex;flex-direction:column">
+<div style="position:relative;flex:1;min-height:560px;overflow:hidden;background:#2B1B1A">
+<img class="sl s1" src="/img/balcony.jpg" alt="Seven participants smiling and waving from a hotel balcony" style="object-position:50% 60%">
+<img class="sl s2" src="/img/tlc-practice.jpg" alt="Two TLC 2025 participants reflect on a shared worksheet during a practical exercise" style="object-position:60% 40%">
+<img class="sl s3" src="/img/celebration.jpg" alt="A group of women laughing and cheering in front of a blue wooden building" style="object-position:50% 55%">
+<img class="sl s4" src="/img/tlc-dialogue.jpg" alt="TLC 2025 participants gathered around a shared piece of work at a table">
+<img src="/img/icon.png" alt="" style="position:absolute;top:24px;right:24px;width:68px;height:68px;padding:8px;box-sizing:border-box;border-radius:50%;background:#F2E8D3">
+</div>
+<div style="position:relative;height:52px">
+<span class="c c1">Participants at a gathering, [programme, year]</span>
+<span class="c c2">Shared practice, TLC 2025</span>
+<span class="c c3">Participants celebrating, [programme, year]</span>
+<span class="c c4">Exploring possibilities together, TLC 2025</span>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="Current programmes" style="background:#E8D9BC;border-bottom:1px solid rgba(43,27,26,.2)">
+<div style="max-width:1296px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px 64px;padding:28px clamp(20px,5vw,72px)">
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px"><h2 class="d" style="font-size:22px;line-height:1.2;font-weight:600;color:#5C1A25">Presencing Foundation Programme 2027<span style="display:block;font-family:Poppins,sans-serif;font-weight:400;font-size:15px;color:#4A3A31;margin-top:4px">In person, Nairobi</span></h2><a href="#pfp" style="font-size:16px;padding:10px 0;border-bottom:1px solid #5C1A25;color:#5C1A25">Read the details</a></div>
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px"><h2 class="d" style="font-size:22px;line-height:1.2;font-weight:600;color:#5C1A25">Master Class: Deep Conversations<span style="display:block;font-family:Poppins,sans-serif;font-weight:400;font-size:15px;color:#4A3A31;margin-top:4px">Online, bi-monthly</span></h2><a href="#ways" style="font-size:16px;padding:10px 0;border-bottom:1px solid #5C1A25;color:#5C1A25">Read the details</a></div>
+</div>
+</section>
+
+<section id="about" style="background:#E8D9BC;padding:96px clamp(20px,5vw,72px) 88px">
+<div style="max-width:1296px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px 72px;align-items:stretch">
+<div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<svg viewBox="0 0 160 28" width="144" height="25" aria-hidden="true" style="display:block"><g fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M8 22c8-14 18-14 26 0" stroke="#5C1A25"/><path d="M46 22c8-14 18-14 26 0" stroke="#2B1B1A"/><path d="M84 22c8-14 18-14 26 0" stroke="#5C1A25"/><path d="M122 22c8-14 18-14 26 0" stroke="#2B1B1A"/></g></svg><h2 class="d" style="font-size:clamp(34px,4.2vw,56px);line-height:1.05;color:#5C1A25">Leadership works best when it remembers who it depends on.</h2>
+<p style="font-size:19px;line-height:1.65;margin:0;max-width:540px">Ubuntu.Lab Institute is based in Lusaka. We bring leaders, practitioners and communities together to listen deeply, test ideas in practice and learn from what happens.</p>
+<p style="font-size:19px;line-height:1.65;margin:0;max-width:540px">Every programme starts from one understanding: life is interconnected, and a good answer to a problem comes from the people and places it touches.</p>
+</div>
+<div style="flex:1 1 340px;min-width:0">
+<img src="/img/tlc-community.jpg" alt="TLC 2025 participants smiling together outside the venue" style="display:block;width:100%;aspect-ratio:1 / 1;object-fit:cover;object-position:38% 50%;border-radius:16px">
+</div>
+</div>
+</section>
+
+<section id="ways" style="background:#E8D9BC;padding:0 clamp(20px,5vw,72px) 104px">
+<div style="max-width:1296px;margin:0 auto">
+<h2 class="d" style="font-size:clamp(34px,4.2vw,56px);line-height:1.05;margin-bottom:36px">Ways to take part</h2>
+<div style="display:flex;flex-wrap:wrap;gap:40px 56px;align-items:stretch">
+
+<div id="pfp" style="flex:1.45 1 520px;min-width:0;background:#5C1A25;color:#F2E8D3;border-radius:24px;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:24px">
+<h3 class="d" style="font-size:clamp(30px,3.4vw,44px);line-height:1.05">Presencing Foundation Programme 2027</h3>
+<p style="font-size:19px;line-height:1.6;margin:0;max-width:560px">Listen deeply, learn with others and explore practical responses to challenges.</p>
+<dl style="display:grid;grid-template-columns:minmax(100px,140px) 1fr;gap:14px 24px;margin:8px 0 0;font-size:17px;line-height:1.5">
+<dt style="color:#D9C7A4;font-weight:500">Dates</dt><dd style="margin:0">14 to 17 March 2027, from 15:00 on Sunday</dd>
+<dt style="color:#D9C7A4;font-weight:500">Venue</dt><dd style="margin:0">Safari Park Hotel and Casino, Nairobi, Kenya</dd>
+<dt style="color:#D9C7A4;font-weight:500">Fee</dt><dd style="margin:0">USD 1,500 for non-profits and individuals, USD 1,850 for corporate groups of 3 or more, USD 2,100 for corporate individuals. Includes tuition, meals and airport transfers.</dd>
+<dt style="color:#D9C7A4;font-weight:500">Accommodation</dt><dd style="margin:0">Not included in the fee. Book it with the hotel. [CONFIRM PRICES AND AVAILABILITY]</dd>
+</dl>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:8px">
+<a href="mailto:info@ubuntulabinstitute.com?subject=Reserve%20a%20place%3A%20Presencing%20Foundation%20Programme%202027" class="btn" style="background:#F2E8D3;color:#5C1A25;padding:15px 28px;border-radius:999px;font-weight:500;font-size:17px">Reserve your place</a>
+<a href="#pfp" style="font-size:17px;padding:12px 0;border-bottom:1px solid rgba(242,232,211,.6)">See fees and accommodation</a>
+</div>
+<p style="font-size:15px;line-height:1.5;margin:0;color:#D9C7A4">Reserving your place and paying are two separate steps. Pay in full, pay a deposit of at least 30 percent (balance due 14 January 2027), or request an invoice that holds seats for 14 days. [CONFIRM THE 10 DEC PRICE INCREASE IS REMOVED]</p>
+</div>
+
+<div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column">
+<a href="#ways" class="row" style="display:block;border-top:1px solid rgba(43,27,26,.35);padding:28px 0">
+<h3 class="d" style="font-size:30px;line-height:1.1">Master Classes</h3>
+<p style="font-size:17px;line-height:1.55;margin:10px 0 0;color:#4A3A31">Sessions with alumni and guest speakers on putting Ubuntu into practice.</p>
+</a>
+<a href="#ways" class="row" style="display:block;border-top:1px solid rgba(43,27,26,.35);padding:28px 0">
+<h3 class="d" style="font-size:30px;line-height:1.1">Prototypes</h3>
+<p style="font-size:17px;line-height:1.55;margin:10px 0 0;color:#4A3A31">Small, practical tests of an idea. Teams try it, listen to feedback and adapt before they expand.</p>
+</a>
+<a href="#ways" class="row" style="display:block;border-top:1px solid rgba(43,27,26,.35);border-bottom:1px solid rgba(43,27,26,.35);padding:28px 0">
+<h3 class="d" style="font-size:30px;line-height:1.1">Community</h3>
+<p style="font-size:17px;line-height:1.55;margin:10px 0 0;color:#4A3A31">Alumni, coordinators and partners across Africa who keep learning together.</p>
+</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<section style="background:#F2E8D3;padding:88px clamp(20px,5vw,72px)">
+<div style="max-width:1296px;margin:0 auto">
+<h2 class="d" style="font-size:clamp(30px,3.6vw,48px);line-height:1.05;color:#5C1A25;margin-bottom:40px">What participants say</h2>
+<div style="display:flex;flex-wrap:wrap;gap:40px 72px">
+<figure style="flex:1 1 380px;min-width:0;margin:0">
+<blockquote class="d" style="font-weight:600;font-size:clamp(22px,2.2vw,30px);line-height:1.3;margin:0;color:#5A4A40">“Not only do we learn how to develop our prototypes we learn to develop as leaders.”</blockquote>
+<figcaption style="margin-top:16px;font-size:16px;color:#5A4A40">Marilyn La Ferla, Facebook recommendation, March 2021</figcaption>
+</figure>
+<figure style="flex:1 1 380px;min-width:0;margin:0">
+<blockquote class="d" style="font-weight:600;font-size:clamp(22px,2.2vw,30px);line-height:1.3;margin:0;color:#5A4A40">“Just what the doctor ordered for our African development. Team effort, togetherness will pull us through.”</blockquote>
+<figcaption style="margin-top:16px;font-size:16px;color:#5A4A40">Akwasi Chifokoyo, Facebook recommendation, June 2019</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section id="media" style="background:#E8D9BC;padding:96px clamp(20px,5vw,72px)">
+<div style="max-width:1296px;margin:0 auto">
+<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:36px">
+<h2 class="d" style="font-size:clamp(34px,4.2vw,56px);line-height:1.05">Media</h2>
+<p style="font-size:18px;line-height:1.6;margin:0;max-width:520px">Photographs, scribing and video from our prototypes in action: learning by doing and adapting through feedback.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+<a href="https://ubuntulabinstitute.com/media/images/tlc-2025/" style="position:relative;display:block;aspect-ratio:4 / 3;overflow:hidden;border-radius:16px;background:#2B1B1A">
+<img src="/img/tlc-community.jpg" alt="TLC 2025 participants smiling together outside the venue" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%">
+<span style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,27,26,.85),rgba(43,27,26,0) 60%)"></span>
+<span style="position:absolute;left:24px;right:24px;bottom:20px;color:#F2E8D3"><span class="d" style="display:block;font-size:30px;line-height:1.1">Images</span><span style="display:block;font-size:15px;margin-top:4px">TLC 2025 album</span></span>
+</a>
+<a href="https://ubuntulabinstitute.com/media/scribing/" style="position:relative;display:block;aspect-ratio:4 / 3;overflow:hidden;border-radius:16px;background:#2B1B1A">
+<img src="/img/cohort6-scribing.jpg" alt="Graphic scribing from Transformative Leadership, February 2025" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%">
+<span style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,27,26,.85),rgba(43,27,26,0) 60%)"></span>
+<span style="position:absolute;left:24px;right:24px;bottom:20px;color:#F2E8D3"><span class="d" style="display:block;font-size:30px;line-height:1.1">Scribing</span><span style="display:block;font-size:15px;margin-top:4px">Transformative Leadership, 4 February 2025. By Olaf Baldini.</span></span>
+</a>
+<a href="https://ubuntulabinstitute.com/media/video/" style="position:relative;display:block;aspect-ratio:4 / 3;overflow:hidden;border-radius:16px;background:#2B1B1A">
+<img src="/img/cohort6-film.jpg" alt="Still from the Cohort 6 retrospective film" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%">
+<span style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,27,26,.85),rgba(43,27,26,0) 60%)"></span>
+<span style="position:absolute;left:24px;right:24px;bottom:20px;color:#F2E8D3"><span class="d" style="display:block;font-size:30px;line-height:1.1">Video</span><span style="display:block;font-size:15px;margin-top:4px">Cohort 6 in pictures</span></span>
+</a>
+</div>
+</div>
+</section>
+
+<footer id="contact" style="background:#5C1A25;color:#E8D9BC;padding:72px clamp(20px,5vw,72px) 40px">
+<div style="max-width:1296px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px 72px;justify-content:space-between">
+<div style="flex:1 1 260px;min-width:0">
+<img src="/img/logo.png" alt="Ubuntu.Lab Institute" style="display:block;height:64px;width:auto">
+</div>
+<div style="flex:1 1 260px;min-width:0;font-size:17px;line-height:1.7">
+<h3 class="d" style="font-size:20px;color:#F2E8D3;margin-bottom:10px">Contact</h3>
+No. 55, Munali Road, Chudleigh, Lusaka, Zambia<br>
+<a href="mailto:info@ubuntulabinstitute.com" style="text-decoration:underline;text-underline-offset:4px">info@ubuntulabinstitute.com</a><br>
++260765337457
+</div>
+<div style="flex:1 1 200px;min-width:0;font-size:17px;line-height:1.7">
+<h3 class="d" style="font-size:20px;color:#F2E8D3;margin-bottom:10px">Quick links</h3>
+<a href="https://ubuntulabinstitute.com/programmes-copy/" style="display:block;padding:4px 0">Programmes</a>
+<a href="https://ubuntulabinstitute.com/refund-and-cancellation-policy/" style="display:block;padding:4px 0">Refund and cancellation policy</a>
+</div>
+<div style="flex:1 1 200px;min-width:0;font-size:17px;line-height:1.7">
+<h3 class="d" style="font-size:20px;color:#F2E8D3;margin-bottom:10px">Follow us</h3>
+<a href="https://www.facebook.com/Ubuntu.Lab.Institute" style="display:block;padding:4px 0">Facebook</a>
+<a href="https://www.linkedin.com/company/ubuntu-lab-institute/" style="display:block;padding:4px 0">LinkedIn</a>
+<a href="https://www.youtube.com/@UbuntuLabInstitute" style="display:block;padding:4px 0">YouTube</a>
+<a href="https://x.com/Ubuntu_Labs" style="display:block;padding:4px 0">X</a>
+</div>
+</div>
+<p style="max-width:1296px;margin:48px auto 0;font-size:15px;color:#D9C7A4">© 2026 Ubuntu.Lab Institute</p>
+</footer>
+
+</div>
+
+</body>
+</html>
