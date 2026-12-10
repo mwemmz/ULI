@@ -13,23 +13,22 @@ body{margin:0;font-family:Poppins,system-ui,sans-serif;color:#2B1B1A;background:
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .d{font-family:Poppins,system-ui,sans-serif;font-weight:600;letter-spacing:-.035em;margin:0}
-.sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fade 32s infinite}
-.t{grid-area:1/1;animation:fade 32s infinite}
-.c{position:absolute;left:24px;right:24px;top:0;height:52px;display:flex;align-items:center;animation:fade 32s infinite;font-size:15px;color:#4A3A31}
-.g{flex:1;height:3px;background:#5C1A25;animation:seg 32s infinite}
 .row:hover h3{text-decoration:underline;text-underline-offset:6px}
 .btn{transition:transform 160ms cubic-bezier(.23,1,.32,1)}
 .btn:active{transform:scale(.97)}
 .rise{animation:rise 700ms cubic-bezier(.23,1,.32,1) both}
 .r2{animation-delay:80ms}.r3{animation-delay:160ms}
-.s2,.s3,.s4,.t2,.t3,.t4,.c2,.c3,.c4{opacity:0;visibility:hidden}.g2,.g3,.g4{opacity:.25}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
-.s2,.t2,.c2,.g2{animation-delay:8s}.s3,.t3,.c3,.g3{animation-delay:16s}.s4,.t4,.c4,.g4{animation-delay:24s}
-@keyframes fade{0%{opacity:0;visibility:hidden}3%{opacity:1;visibility:visible}25%{opacity:1;visibility:visible}29%{opacity:0;visibility:hidden}100%{opacity:0;visibility:hidden}}
-@keyframes seg{0%{opacity:.3}3%{opacity:1}25%{opacity:1}29%{opacity:.3}100%{opacity:.3}}
-@media (prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none}.sl,.t,.c,.g{animation:none}.s1,.t1,.c1{opacity:1;visibility:visible}.g1{opacity:1}}
-@media (max-width:1000px){.nx{position:relative!important;right:auto!important;bottom:auto!important;margin:0 clamp(20px,5vw,72px) 96px;z-index:2}}
-@media (max-width:900px){#top>header{position:relative!important}#top>div[style*='max-width:760px']{padding-top:32px!important;padding-bottom:40px!important}}
+.hs{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;animation:hfade 40s infinite}
+.hc{position:absolute;left:0;top:0;line-height:24px;animation:hfade 40s infinite}
+.hg{flex:1;height:3px;border-radius:999px;background:#F2E8D3;animation:hseg 40s infinite}
+.hs2,.hs3,.hs4,.hs5,.hc2,.hc3,.hc4,.hc5{opacity:0;visibility:hidden}.hg2,.hg3,.hg4,.hg5{opacity:.3}
+.hs2,.hc2,.hg2{animation-delay:8s}.hs3,.hc3,.hg3{animation-delay:16s}.hs4,.hc4,.hg4{animation-delay:24s}.hs5,.hc5,.hg5{animation-delay:32s}
+@keyframes hfade{0%{opacity:0;visibility:hidden}2%{opacity:1;visibility:visible}18%{opacity:1;visibility:visible}22%{opacity:0;visibility:hidden}100%{opacity:0;visibility:hidden}}
+@keyframes hseg{0%{opacity:.3}2%{opacity:1}18%{opacity:1}22%{opacity:.3}100%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.hs,.hc,.hg{animation:none}.hs1,.hc1{opacity:1;visibility:visible}.hg1{opacity:1}}
+@media (max-width:1000px){.nx{display:none!important}}
+@media (max-width:900px){#top>header{position:relative!important}.hs{padding-top:0}}
 </style>
 
 </head>
@@ -37,12 +36,62 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 
 <div id="page" style="width:100%">
 
-<section id="top" style="position:relative;min-height:780px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#2B1B1A">
+<section id="top" style="position:relative;min-height:780px;overflow:hidden;background:#2B1B1A;border-radius:0 0 48px 48px">
+<div class="hs hs1">
 <img src="/img/savanna.jpg" alt="An acacia tree silhouetted against a soft sunset over the African savanna" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 45%">
 <div style="position:absolute;inset:0;background:rgba(43,27,26,.08)"></div>
-<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,27,26,.55) 0%,rgba(43,27,26,.3) 40%,rgba(43,27,26,0) 78%)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,27,26,.6) 0%,rgba(43,27,26,.34) 42%,rgba(43,27,26,0) 78%)"></div>
 <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,27,26,.55) 0%,rgba(43,27,26,0) 48%)"></div>
-
+<div style="position:relative;z-index:2;max-width:760px;padding:130px clamp(20px,5vw,72px) 170px;color:#F2E8D3">
+<h1 class="d" style="font-size:clamp(44px,6.2vw,88px);line-height:1.05;max-width:7.4em;text-wrap:balance">I am because you are.</h1>
+<p style="font-size:20px;line-height:1.55;margin:26px 0 0;max-width:520px">People, communities and the living world depend on one another. Ubuntu.Lab helps leaders learn from that.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:34px"><a href="#pfp" class="btn" style="display:inline-block;background:#F2E8D3;color:#5C1A25;padding:15px 28px;border-radius:999px;font-weight:500;font-size:17px;white-space:nowrap">Reserve your place</a><a href="#ways" style="font-size:17px;padding:12px 0;border-bottom:1px solid rgba(242,232,211,.6)">See how to take part</a></div>
+</div>
+</div>
+<div class="hs hs2">
+<img src="/img/balcony.jpg" alt="Seven participants smiling and waving from a hotel balcony" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%">
+<div style="position:absolute;inset:0;background:rgba(43,27,26,.08)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,27,26,.6) 0%,rgba(43,27,26,.34) 42%,rgba(43,27,26,0) 78%)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,27,26,.55) 0%,rgba(43,27,26,0) 48%)"></div>
+<div style="position:relative;z-index:2;max-width:760px;padding:130px clamp(20px,5vw,72px) 170px;color:#F2E8D3">
+<h2 class="d" style="font-size:clamp(44px,6.2vw,88px);line-height:1.05;max-width:7.4em;text-wrap:balance">A community of possibility.</h2>
+<p style="font-size:20px;line-height:1.55;margin:26px 0 0;max-width:520px">Ubuntu.Lab brings African change-makers together to learn deeply, lead differently and turn possibility into action.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:34px"><a href="#media" class="btn" style="display:inline-block;background:#F2E8D3;color:#5C1A25;padding:15px 28px;border-radius:999px;font-weight:500;font-size:17px;white-space:nowrap">Meet the community</a></div>
+</div>
+</div>
+<div class="hs hs3">
+<img src="/img/tlc-practice.jpg" alt="Two TLC 2025 participants reflect on a shared worksheet during a practical exercise" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%">
+<div style="position:absolute;inset:0;background:rgba(43,27,26,.08)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,27,26,.6) 0%,rgba(43,27,26,.34) 42%,rgba(43,27,26,0) 78%)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,27,26,.55) 0%,rgba(43,27,26,0) 48%)"></div>
+<div style="position:relative;z-index:2;max-width:760px;padding:130px clamp(20px,5vw,72px) 170px;color:#F2E8D3">
+<h2 class="d" style="font-size:clamp(44px,6.2vw,88px);line-height:1.05;max-width:7.4em;text-wrap:balance">A deeper way to lead change.</h2>
+<p style="font-size:20px;line-height:1.55;margin:26px 0 0;max-width:520px">Presencing Foundation Programme 2027. Explore Theory U and Ubuntu Philosophy 2.0 in Nairobi, 14 to 17 March.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:34px"><a href="#pfp" class="btn" style="display:inline-block;background:#F2E8D3;color:#5C1A25;padding:15px 28px;border-radius:999px;font-weight:500;font-size:17px;white-space:nowrap">Reserve your place</a><a href="#pfp" style="font-size:17px;padding:12px 0;border-bottom:1px solid rgba(242,232,211,.6)">See fees and accommodation</a></div>
+</div>
+</div>
+<div class="hs hs4">
+<img src="/img/celebration.jpg" alt="A group of women laughing and cheering in front of a blue wooden building" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%">
+<div style="position:absolute;inset:0;background:rgba(43,27,26,.08)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,27,26,.6) 0%,rgba(43,27,26,.34) 42%,rgba(43,27,26,0) 78%)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,27,26,.55) 0%,rgba(43,27,26,0) 48%)"></div>
+<div style="position:relative;z-index:2;max-width:760px;padding:130px clamp(20px,5vw,72px) 170px;color:#F2E8D3">
+<h2 class="d" style="font-size:clamp(44px,6.2vw,88px);line-height:1.05;max-width:7.4em;text-wrap:balance">Small beginnings. Shared possibility.</h2>
+<p style="font-size:20px;line-height:1.55;margin:26px 0 0;max-width:520px">From community libraries to spaces for healing, see how participants turn learning into practical experiments.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:34px"><a href="#prototypes" class="btn" style="display:inline-block;background:#F2E8D3;color:#5C1A25;padding:15px 28px;border-radius:999px;font-weight:500;font-size:17px;white-space:nowrap">Explore the prototypes</a></div>
+</div>
+</div>
+<div class="hs hs5">
+<img src="/img/tlc-dialogue.jpg" alt="TLC 2025 participants gathered around a shared piece of work at a table" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%">
+<div style="position:absolute;inset:0;background:rgba(43,27,26,.08)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,27,26,.6) 0%,rgba(43,27,26,.34) 42%,rgba(43,27,26,0) 78%)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,27,26,.55) 0%,rgba(43,27,26,0) 48%)"></div>
+<div style="position:relative;z-index:2;max-width:760px;padding:130px clamp(20px,5vw,72px) 170px;color:#F2E8D3">
+<h2 class="d" style="font-size:clamp(44px,6.2vw,88px);line-height:1.05;max-width:7.4em;text-wrap:balance">Conversations that move us forward.</h2>
+<p style="font-size:20px;line-height:1.55;margin:26px 0 0;max-width:520px">Keep your practice alive with Deep Conversations, a bi-monthly master class for practitioners and facilitators.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:34px"><a href="#ways" class="btn" style="display:inline-block;background:#F2E8D3;color:#5C1A25;padding:15px 28px;border-radius:999px;font-weight:500;font-size:17px;white-space:nowrap">Discover the Master Class</a></div>
+</div>
+</div>
 <header style="position:absolute;top:0;left:0;right:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding:18px clamp(20px,5vw,72px)">
 <a href="#top" style="display:block"><img src="/img/logo.png" alt="Ubuntu.Lab Institute" style="display:block;height:44px;width:auto"></a>
 <nav style="display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;font-size:17px;color:#F2E8D3">
@@ -55,47 +104,16 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 </nav>
 </header>
 
-<div style="position:relative;z-index:2;max-width:760px;padding:130px clamp(20px,5vw,72px) 150px;color:#F2E8D3">
-<h1 class="d rise" style="font-size:clamp(44px,6.2vw,88px);line-height:1.05;max-width:7.4em;text-wrap:balance">I am because you are.</h1>
-<p class="rise r2" style="font-size:20px;line-height:1.55;margin:26px 0 0;max-width:520px">People, communities and the living world depend on one another. Ubuntu.Lab helps leaders learn from that.</p>
-<div class="rise r3" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:34px">
-<a href="#pfp" class="btn" style="background:#F2E8D3;color:#5C1A25;padding:15px 28px;border-radius:999px;font-weight:500;font-size:17px">Reserve your place</a>
-<a href="#ways" style="font-size:17px;padding:12px 0;border-bottom:1px solid rgba(242,232,211,.6)">See how to take part</a>
+<div style="position:absolute;z-index:4;left:clamp(20px,5vw,72px);bottom:56px;width:min(420px,calc(100% - 40px));display:flex;flex-direction:column;gap:12px;color:#F2E8D3">
+<div style="display:flex;gap:8px" aria-hidden="true"><span class="hg hg1"></span><span class="hg hg2"></span><span class="hg hg3"></span><span class="hg hg4"></span><span class="hg hg5"></span></div>
+<div style="position:relative;height:24px;font-size:15px"><span class="hc hc1">Where Ubuntu is rooted</span><span class="hc hc2">Participants at a gathering, [programme, year]</span><span class="hc hc3">Shared practice, TLC 2025</span><span class="hc hc4">Participants celebrating, [programme, year]</span><span class="hc hc5">Exploring possibilities together, TLC 2025</span></div>
 </div>
-</div>
-<a href="#pfp" class="nx" style="position:absolute;z-index:3;right:clamp(20px,5vw,72px);bottom:104px;max-width:320px;padding:22px 26px;border-radius:24px;background:rgba(242,232,211,.94);color:#2B1B1A;display:flex;flex-direction:column;gap:6px">
+<a href="#pfp" class="nx" style="position:absolute;z-index:4;right:clamp(20px,5vw,72px);bottom:56px;max-width:320px;padding:22px 26px;border-radius:24px;background:rgba(242,232,211,.94);color:#2B1B1A;display:flex;flex-direction:column;gap:6px">
 <span style="font-size:15px;color:#5A4A40">Next programme</span>
 <span class="d" style="font-size:22px;line-height:1.2;color:#5C1A25">Presencing Foundation Programme 2027</span>
 <span style="font-size:16px;line-height:1.5">14 to 17 March 2027, Nairobi</span>
 <span style="font-size:16px;font-weight:500;color:#5C1A25">Read the details</span>
 </a>
-</section>
-
-<section id="highlights" style="position:relative;z-index:3;margin-top:-56px;background:#F2E8D3;border-radius:48px 48px 0 0;overflow:hidden">
-<div style="display:flex;flex-wrap:wrap;align-items:stretch;max-width:1600px;margin:0 auto">
-<div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:32px;padding:72px clamp(20px,5vw,72px) 64px">
-<div style="display:grid">
-<div class="t t1"><h2 class="d" style="font-size:clamp(30px,3.4vw,48px);line-height:1.1;color:#5C1A25">A community of possibility.</h2><p style="font-size:18px;line-height:1.6;margin:20px 0 0;max-width:480px">Ubuntu.Lab brings African change-makers together to learn deeply, lead differently and turn possibility into action.</p><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:28px"><a href="#media" class="btn" style="background:#5C1A25;color:#F2E8D3;padding:15px 28px;border-radius:999px;font-weight:500;font-size:17px;white-space:nowrap">Meet the community</a></div></div><div class="t t2"><h2 class="d" style="font-size:clamp(30px,3.4vw,48px);line-height:1.1;color:#5C1A25">A deeper way to lead change.</h2><p style="font-size:18px;line-height:1.6;margin:20px 0 0;max-width:480px">Presencing Foundation Programme 2027. Explore Theory U and Ubuntu Philosophy 2.0 in Nairobi, 14 to 17 March.</p><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:28px"><a href="#pfp" class="btn" style="background:#5C1A25;color:#F2E8D3;padding:15px 28px;border-radius:999px;font-weight:500;font-size:17px;white-space:nowrap">Reserve your place</a><a href="#pfp" style="font-size:17px;padding:12px 0;border-bottom:1px solid #5C1A25;color:#5C1A25">See fees and accommodation</a></div></div><div class="t t3"><h2 class="d" style="font-size:clamp(30px,3.4vw,48px);line-height:1.1;color:#5C1A25">Small beginnings. Shared possibility.</h2><p style="font-size:18px;line-height:1.6;margin:20px 0 0;max-width:480px">From community libraries to spaces for healing, see how participants turn learning into practical experiments.</p><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:28px"><a href="#ways" class="btn" style="background:#5C1A25;color:#F2E8D3;padding:15px 28px;border-radius:999px;font-weight:500;font-size:17px;white-space:nowrap">Explore the prototypes</a></div></div><div class="t t4"><h2 class="d" style="font-size:clamp(30px,3.4vw,48px);line-height:1.1;color:#5C1A25">Conversations that move us forward.</h2><p style="font-size:18px;line-height:1.6;margin:20px 0 0;max-width:480px">Keep your practice alive with Deep Conversations, a bi-monthly master class for practitioners and facilitators.</p><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:28px"><a href="#ways" class="btn" style="background:#5C1A25;color:#F2E8D3;padding:15px 28px;border-radius:999px;font-weight:500;font-size:17px;white-space:nowrap">Discover the Master Class</a></div></div>
-</div>
-<div style="display:flex;gap:8px;max-width:360px"><span class="g g1"></span><span class="g g2"></span><span class="g g3"></span><span class="g g4"></span></div>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#5A4A40;max-width:440px">The African regional expression of the Presencing Institute's u-school.</p>
-</div>
-<div style="flex:1.1 1 520px;min-width:0;display:flex;flex-direction:column">
-<div style="position:relative;flex:1;min-height:560px;overflow:hidden;background:#2B1B1A">
-<img class="sl s1" src="/img/balcony.jpg" alt="Seven participants smiling and waving from a hotel balcony" style="object-position:50% 60%">
-<img class="sl s2" src="/img/tlc-practice.jpg" alt="Two TLC 2025 participants reflect on a shared worksheet during a practical exercise" style="object-position:60% 40%">
-<img class="sl s3" src="/img/celebration.jpg" alt="A group of women laughing and cheering in front of a blue wooden building" style="object-position:50% 55%">
-<img class="sl s4" src="/img/tlc-dialogue.jpg" alt="TLC 2025 participants gathered around a shared piece of work at a table">
-<img src="/img/icon.png" alt="" style="position:absolute;top:24px;right:24px;width:68px;height:68px;padding:8px;box-sizing:border-box;border-radius:50%;background:#F2E8D3">
-</div>
-<div style="position:relative;height:52px">
-<span class="c c1">Participants at a gathering, [programme, year]</span>
-<span class="c c2">Shared practice, TLC 2025</span>
-<span class="c c3">Participants celebrating, [programme, year]</span>
-<span class="c c4">Exploring possibilities together, TLC 2025</span>
-</div>
-</div>
-</div>
 </section>
 
 <section aria-label="Current programmes" style="background:#E8D9BC;border-bottom:1px solid rgba(43,27,26,.2)">
