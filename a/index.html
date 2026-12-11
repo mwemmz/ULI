@@ -40,13 +40,13 @@ img{max-width:100%}
 .ca{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:34px}
 .hs.on .tx>*{animation:rise 700ms cubic-bezier(.23,1,.32,1) both}.hs.on .tx>*:nth-child(2){animation-delay:80ms}.hs.on .tx>*:nth-child(3){animation-delay:160ms}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
-header.hd{position:absolute;top:20px;left:max(clamp(20px,5vw,72px),calc((100% - 1296px) / 2));right:max(clamp(20px,5vw,72px),calc((100% - 1296px) / 2));z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px 32px;padding:12px 14px 12px 24px;background:#fff;color:#2B1B1A;border-radius:32px;box-shadow:0 10px 30px rgba(43,27,26,.18)}
+header.hd{position:absolute;top:16px;left:max(clamp(20px,5vw,72px),calc((100% - 1296px) / 2));right:max(clamp(20px,5vw,72px),calc((100% - 1296px) / 2));z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding:7px 10px 7px 20px;background:#fff;color:#2B1B1A;border-radius:28px;box-shadow:0 6px 20px rgba(43,27,26,.14)}
 .lg{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
-.lg img{display:block;height:70px;width:auto}
+.lg img{display:block;height:46px;width:auto}
 .lg span{font-size:13px;line-height:1.2;letter-spacing:.02em;color:#5A4A40;padding-left:2px}
-.nv{display:flex;align-items:center;gap:0 6px;font-size:17px;color:#2B1B1A}
-.nv>a,.nv .dt{display:inline-flex;align-items:center;gap:6px;padding:12px 12px;border-radius:999px;transition:background-color 200ms cubic-bezier(.23,1,.32,1)}
-.nv .btn{padding:12px 22px;margin-left:8px}
+.nv{display:flex;align-items:center;gap:0 4px;font-size:16px;color:#2B1B1A}
+.nv>a,.nv .dt{display:inline-flex;align-items:center;gap:6px;padding:9px 11px;border-radius:999px;transition:background-color 200ms cubic-bezier(.23,1,.32,1)}
+.nv .btn{padding:10px 20px;margin-left:6px;font-size:16px}
 .dd{position:relative}
 .dd .dt svg{transition:transform 200ms cubic-bezier(.23,1,.32,1)}
 .dm{position:absolute;top:calc(100% - 2px);left:0;min-width:270px;padding:8px;background:#fff;color:#2B1B1A;border-radius:20px;box-shadow:0 18px 44px rgba(43,27,26,.28);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity 180ms cubic-bezier(.23,1,.32,1),transform 220ms cubic-bezier(.23,1,.32,1),visibility 0s linear 220ms;z-index:30}
@@ -78,6 +78,7 @@ header.hd{position:absolute;top:20px;left:max(clamp(20px,5vw,72px),calc((100% - 
 /* updates */
 .uh{display:flex;flex-direction:column;gap:10px;margin-bottom:36px}
 .sub,.lead{margin:0;font-size:20px;line-height:1.55;color:#5A4A40}
+details.mr summary{list-style:none;cursor:pointer}details.mr summary::-webkit-details-marker{display:none}details.mr[open] summary{display:none}details.mr[open]{display:flex;flex-direction:column;gap:20px}
 .bd{margin:0;font-size:18px;line-height:1.65;max-width:600px}
 .tl{color:#A91D22;font-weight:500;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size 200ms cubic-bezier(.23,1,.32,1),color 200ms cubic-bezier(.23,1,.32,1)}
 @media (hover:hover) and (pointer:fine){.tl:hover{background-size:100% 2px;color:#8F171B}}
@@ -243,9 +244,10 @@ html{scroll-behavior:smooth}[id]{scroll-margin-top:84px}</style>
 <p class="bd">Ubuntu.Lab Institute is an applied online-offline learning programme for change-makers, emerging and established leaders and innovators across Africa. It is the African expression of the Presencing Institute’s U.school.</p>
 <h3 class="d" style="font-size:24px;line-height:1.2;color:#A91D22;margin-top:12px">How did it start?</h3>
 <p class="bd">The Ubuntu philosophy is based on the interconnectedness not only of human beings (“I am because you are”) but also on our interdependency with nature’s elements, both living and inanimate, and the intertwining between past, present and future. Ubuntu is a life force that has shaped African culture for centuries past. How can it be brought back, revived and used as an inspiring force to reshape Africa’s future?</p>
+<details class="mr"><summary class="lnk">Read more <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14L14 4M6 4h8v8"/></svg></summary>
 <p class="bd">What does that look like on a societal level? How can it impact health, education, governance and leadership? And how can the Ubuntu.Lab example more globally inspire transnational societal renewal and transformation in the 21st century and beyond?</p>
 <p class="bd">Ubuntu.Lab is the budding actualisation of a visionary dream: that of stirring Africa towards a journey of self-awakening and empowerment, at the confluence of individual possibility, collective opportunity and historical timeliness. Originally the brainchild of <a class="tl" href="https://medium.com/presencing-institute-blog/https-medium-com-presencing-institute-blog-meet-aggie-kalungu-banda-c17a9689e316">Aggie</a> and <a class="tl" href="https://www.presencing.org/aboutus/team/vita/martin_kalungu_banda">Martin Kalungu-Banda</a>, two Africans from Zambia “living in diaspora”, Ubuntu.Lab has taken the online-offline, large-scale, low-cost learning model developed by the Presencing Institute team of practitioners, and fine-tuned it to the unique peculiarities of its African context, in collaboration with <a class="tl" href="https://www.presencing.org/aboutus/team/vita/julie_arts">Julie Arts</a>, who brings immense experience in online-offline learning and facilitation.</p>
-<div><a href="https://ubuntulabinstitute.com/about-us/" class="lnk">Read the story <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14L14 4M6 4h8v8"/></svg></a></div>
+<div><a href="https://ubuntulabinstitute.com/about-us/" class="lnk">Read the story <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14L14 4M6 4h8v8"/></svg></a></div></details>
 </div>
 <div style="flex:1 1 340px;min-width:0;display:flex;justify-content:center;align-items:center"><div style="position:relative;width:min(100%,480px);aspect-ratio:1 / 1;border-radius:50%;overflow:hidden;border:14px solid #A91D22;box-sizing:border-box"><img src="/img/tlc-community.jpg" alt="TLC 2025 participants smiling together outside the venue" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 50%"></div></div>
 </div></section>
