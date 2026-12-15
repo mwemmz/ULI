@@ -353,7 +353,7 @@ html{scroll-behavior:auto}
 .dgp .db p{text-align:left}
 .uh .sub{max-width:560px}
 @media (min-width:900px){.uh{flex-wrap:nowrap;align-items:flex-start}.uh .h2{flex:0 0 auto;min-width:min(32%,340px)}.uh .sub{flex:1 1 0;max-width:620px}}
-.am{position:relative;width:100%;max-width:620px;margin:0 auto}
+.am{position:relative;width:100%;max-width:520px;margin:0 auto}
 .am>img{display:block;width:100%;height:auto}
 .mpin{position:absolute;width:30px;height:38px;margin:-38px 0 0 -15px;padding:0;border:0;background:none;color:#A91D22;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:1;transition:transform 200ms cubic-bezier(.23,1,.32,1)}
 .mpin svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 3px rgba(43,27,26,.35))}
@@ -401,6 +401,29 @@ html{scroll-behavior:auto}
 .crs{display:flex;flex-direction:column;gap:14px;width:100%;margin-top:8px}
 .cr{display:flex;align-items:center;gap:16px;text-align:left;font-size:18px;font-weight:500}
 .cr img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#F1E9DA}
+.pr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px 72px;align-items:start}
+.pro{display:flex;flex-direction:column;gap:18px;max-width:46em}
+.pro p,.pro li{margin:0;font-size:18px;line-height:1.65}.pro ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.pro h3{margin:18px 0 0;font-size:26px;line-height:1.25;letter-spacing:-.02em}
+.chipl{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:var(--c);color:#fff;font-size:15px;font-weight:500;transition:transform 160ms cubic-bezier(.23,1,.32,1)}.chipl:active{transform:scale(.97)}
+.chipl svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.prf{display:flex;flex-direction:column;gap:20px}
+.prf figure{margin:0}.prf img{display:block;width:100%;height:auto;border-radius:20px}
+.prf figcaption{margin-top:10px;font-size:16px;line-height:1.5;color:#5A4A40}
+.pfi img{display:block;width:100%;height:auto;border-radius:20px}
+.pol{max-width:46em;display:flex;flex-direction:column;gap:16px}.pol p,.pol li{margin:0;font-size:18px;line-height:1.65}
+.pol ul,.pol ol{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:8px}.pol h3{margin:26px 0 0;font-size:24px;letter-spacing:-.02em}
+.tw{overflow-x:auto}.pol table{border-collapse:collapse;width:100%;font-size:17px}.pol th,.pol td{padding:12px 16px;text-align:left;border-bottom:1px solid rgba(43,27,26,.15)}.pol th{font-weight:600;background:rgba(169,29,34,.06)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.gi{padding:0;border:0;background:none;border-radius:16px;overflow:hidden;aspect-ratio:1;cursor:zoom-in;-webkit-tap-highlight-color:transparent;transition:transform 160ms cubic-bezier(.23,1,.32,1)}.gi:active{transform:scale(.97)}
+.gi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 600ms cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){.gi:hover img{transform:scale(1.06)}}
+.dgi{width:min(1000px,calc(100vw - 24px));background:#2B1B1A}.dgi img{display:block;width:100%;max-height:calc(100svh - 24px);object-fit:contain}
+.mcg{text-decoration:none}
+.vc h3{margin:0}
+@media (max-width:1000px){.pr{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
 @media (max-width:1000px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.cg{grid-template-columns:minmax(0,1fr);gap:40px}.pg{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px}.pp img{width:116px;height:116px}}
 .dl{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin:4px 0 8px;font-size:17px;line-height:1.5}
@@ -474,7 +497,7 @@ html{scroll-behavior:smooth}[id]{scroll-margin-top:84px}</style>
 </div>
 <div class="wrap fb">
 <p style="margin:0">© 2026 Ubuntu.Lab Institute</p>
-<a href="https://ubuntulabinstitute.com/refund-and-cancellation-policy/" class="fl">Refund and cancellation policy</a>
+<a href="/a/refund/" class="fl">Refund and cancellation policy</a>
 <a href="https://digitalpolaroid.tech/" class="fl">Designed by DP Tech</a>
 </div>
 </footer><div id="pill" aria-hidden="true">
