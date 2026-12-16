@@ -1,9 +1,9 @@
 {
-  "name": "uli-registration",
+  "name": "uli",
   "main": "index.js",
   "compatibility_date": "2026-01-01",
   "assets": { "directory": "..", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
-  "d1_databases": [{ "binding": "DB", "database_name": "uli-registrations", "database_id": "REPLACE_WITH_D1_ID" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "uli-registrations", "database_id": "5716c304-b913-455a-8bbc-43be7ac224e5" }],
   "vars": {
     "PAYMENT_DEADLINE": "2027-02-28",
     "MAIL_FROM": "",

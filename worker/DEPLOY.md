@@ -1,6 +1,6 @@
 # PFP registration: deploy notes
 
-Repo layout: the site is the repo root. The registration Worker is in `worker/` (config `worker/wrangler.jsonc`, assets directory `..`). The root `.assetsignore` keeps `worker` out of the public files. Run every command below from inside `worker/`. The existing static deploy is untouched because there is no `wrangler.jsonc` at the repo root.
+Repo layout: the site is the repo root. The registration Worker is in `worker/` (config `worker/wrangler.jsonc`, assets directory `..`). The root `.assetsignore` keeps `worker` out of the public files. Run every command below from inside `worker/`. The Worker is named `uli`, the same as the live site, so there is one address. In the Cloudflare dashboard, open the `uli` Worker, then Settings, then Build, set Root directory to `worker` and Deploy command to `npx wrangler deploy`. The existing static deploy is untouched because there is no `wrangler.jsonc` at the repo root.
 
 1. Create the database: `npx wrangler d1 create uli-registrations`, paste the id into `wrangler.jsonc` (in `worker/`).
 2. Apply the schema: `npx wrangler d1 execute uli-registrations --remote --file=schema.sql`.
