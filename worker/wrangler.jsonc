@@ -1,0 +1,14 @@
+{
+  "name": "uli-registration",
+  "main": "index.js",
+  "compatibility_date": "2026-01-01",
+  "assets": { "directory": "..", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "uli-registrations", "database_id": "REPLACE_WITH_D1_ID" }],
+  "vars": {
+    "PAYMENT_DEADLINE": "2027-02-28",
+    "MAIL_FROM": "",
+    "RETURN_PATH": "/a/programmes/presencing-foundation-programme-2027/register/",
+    "MGMT_EMAILS": "info@ubuntulabinstitute.com,aggie@ubuntulabinstitute.com,mariwashuma@gmail.com,aggie.kalungu-banda@presencing.org",
+    "ADMIN_EMAILS": "info@ubuntulabinstitute.com,aggie@ubuntulabinstitute.com"
+  }
+}

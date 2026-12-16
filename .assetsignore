@@ -1,0 +1,4 @@
+worker
+.git
+node_modules
+.dev.vars
