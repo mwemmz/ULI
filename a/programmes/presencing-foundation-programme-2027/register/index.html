@@ -510,15 +510,15 @@ button.tlb{border:0;padding:0;font:inherit;cursor:pointer;background-color:trans
 </style><div class="rg"><div id="rg"><p class="sub">Loading the registration form.</p></div><noscript><p class="err">Registration needs JavaScript. Please turn it on or write to info@ubuntulabinstitute.com.</p></noscript></div><script>(function(){
 var root=document.getElementById("rg"),A="/api",S={u:null,step:0,d:{package:"",heard:"",heardOther:"",organisation:"",sector:"",participants:[],billing:{name:"",email:"",country:""},plan:{mode:"full",n:3}},cfg:null,reg:null,deadline:"2027-02-28",mode:"signup",err:"",note:"",busy:false,saved:""};
 var HEARD=["","Social media","Email or newsletter","A colleague or friend","The Ubuntu.Lab website","Other"];
-var NAMES=["Account","Registration","Participants","Payment plan","Pay"];
+var NAMES=["Your details","Payment plan"];
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function api(p,b,m){return fetch(A+p,{method:m||(b?"POST":"GET"),headers:b?{"content-type":"application/json"}:{},body:b?JSON.stringify(b):undefined,credentials:"same-origin"}).then(function(r){return r.json().then(function(j){if(!r.ok)throw Object.assign(new Error(j.error||"Something went wrong."),{status:r.status});return j})})}
 var t;function save(){if(!S.u)return;clearTimeout(t);t=setTimeout(function(){api("/draft",{step:S.step,data:S.d}).then(function(){S.saved="Progress saved";var e=document.getElementById("sv");if(e)e.textContent=S.saved}).catch(function(){})},600)}
 function pk(){return S.cfg.packages[S.d.package]}
-function total(){var p=pk();return p?p.price*S.d.participants.length:0}
+function total(){var p=pk();return p?p.price:0}
 function money(n){return "USD "+n.toLocaleString("en-US",{minimumFractionDigits:0})}
 function seed(){var u=S.u,d=S.d;if(!d.billing.name)d.billing={name:u.name,email:u.email,country:u.country};}
-function steps(){return '<ol class="stp" aria-label="Progress">'+NAMES.map(function(n,i){return '<li class="'+(i===S.step?"on":i<S.step?"dn":"")+'">'+(i+1)+". "+n+"</li>"}).join("")+"</ol>"}
+function steps(){var c=S.step<=1?1:2;return '<ol class="stp" aria-label="Progress">'+NAMES.map(function(n,i){var k=i+1;return '<li class="'+(k===c?"on":k<c?"dn":"")+'">'+k+". "+n+"</li>"}).join("")+"</ol>"}
 function msg(){var h="";if(S.err)h+='<p class="err" role="alert">'+esc(S.err)+"</p>";if(S.note)h+='<p class="ok" role="status">'+esc(S.note)+"</p>";return h}
 function who(){return S.u?'<div class="who"><span>Signed in as <b>'+esc(S.u.email)+'</b></span><span class="sv" id="sv">'+esc(S.saved)+'</span><button type="button" id="out">Sign out</button></div>':""}
 function v(id){var e=document.getElementById(id);return e?e.value.trim():""}
@@ -529,23 +529,14 @@ function planTable(rows){return '<div class="tw"><table><tr><th>Payment</th><th>
 function view(){
  var h=steps()+who()+msg();
  if(S.reg&&S.u){return dash()}
- if(S.step===0&&!S.u){
-  h+='<div class="tabs"><button type="button" data-m="signup" class="'+(S.mode==="signup"?"on":"")+'">Create account</button><button type="button" data-m="login" class="'+(S.mode==="login"?"on":"")+'">Sign in</button></div><form id="f0" novalidate>'
-  +(S.mode==="signup"?'<label>Full name<input id="n" autocomplete="name" required></label>':"")
-  +'<label>Email<input id="e" type="email" autocomplete="email" required></label>'
-  +(S.mode==="signup"?'<div class="row2"><label>Phone<input id="ph" type="tel" autocomplete="tel"></label><label>Country<input id="co" autocomplete="country-name"></label></div><div class="row2"><label>Organisation<input id="og" autocomplete="organization" value="'+esc(S.d.organisation)+'"></label><label>Sector<input id="sc" value="'+esc(S.d.sector)+'"></label></div><label>How did you hear about Ubuntu.Lab?<select id="hd">'+HEARD.map(function(x){return '<option value="'+x+'"'+(S.d.heard===x?" selected":"")+">"+(x||"Choose one")+"</option>"}).join("")+"</select></label>"+'<label id="hol" style="display:'+(S.d.heard==="Other"?"block":"none")+'">Please tell us<input id="ho" value="'+esc(S.d.heardOther)+'"></label>':"")
-  +'<label>Password<input id="pw" type="password" autocomplete="'+(S.mode==="signup"?"new-password":"current-password")+'" required>'+(S.mode==="signup"?'<span class="hint">At least 8 characters. Your progress is saved to this account, so you can sign back in and carry on.</span>':"")+'</label>'
-  +'<div class="acts"><button class="bt" type="submit"'+(S.busy?" disabled":"")+'>'+(S.mode==="signup"?"Create account":"Sign in")+"</button></div></form>";
- }else if(S.step<=1){
+ if(S.step<=1){
   var o=S.cfg.packages,ks=Object.keys(o);
-  h+='<form id="f1" novalidate><fieldset style="border:0;padding:0;margin:0 0 8px"><legend style="font-size:16px;font-weight:500;margin-bottom:12px">How do you wish to register?</legend>'+ks.map(function(k){return '<label class="opt"><input type="radio" name="pkg" value="'+k+'"'+(S.d.package===k?" checked":"")+'><div><b>'+esc(o[k].label)+'</b><span>'+money(o[k].price)+" per person</span></div></label>"}).join('<div style="height:12px"></div>')+'</fieldset><div style="height:20px"></div>'
+  h+='<form id="f1" novalidate><fieldset style="border:0;padding:0;margin:0 0 8px"><legend style="font-size:16px;font-weight:500;margin-bottom:12px">How do you wish to register?</legend>'+ks.map(function(k){return '<label class="opt"><input type="radio" name="pkg" value="'+k+'"'+(S.d.package===k?" checked":"")+'><div><b>'+esc(o[k].label)+'</b><span>'+money(o[k].price)+" per person</span></div></label>"}).join('<div style="height:12px"></div>')+'</fieldset>'
+  +'<div class="row2"><label>Organisation<input id="og" autocomplete="organization" value="'+esc(S.d.organisation)+'"></label><label>Sector<input id="sc" value="'+esc(S.d.sector)+'"></label></div>'
+  +'<label>How did you hear about Ubuntu.Lab?<select id="hd">'+HEARD.map(function(x){return '<option value="'+x+'"'+(S.d.heard===x?" selected":"")+">"+(x||"Choose one")+"</option>"}).join("")+"</select></label>"
+  +'<label id="hol" style="display:'+(S.d.heard==="Other"?"block":"none")+'">Please tell us<input id="ho" value="'+esc(S.d.heardOther)+'"></label>'
+  +'<label>Why do you want to take part in this programme?<textarea id="why" rows="3">'+esc(S.d.why||"")+'</textarea></label>'
   +'<div class="acts"><button class="bt" type="submit">Next</button></div></form>';
- }else if(S.step===2){
-  var p=pk(),ps=S.d.participants,min=p.min,max=p.max;
-  var hasMe=ps.some(function(x){return x.self});
-  h+='<form id="f2" novalidate><p class="sub">'+(max===1?"Who is attending?":"Add everyone who will attend ("+(min===max?min:min+" to "+max)+" people).")+"</p>"+ps.map(function(x,i){return '<div class="ppl2"><h3>'+(x.self?"You":"Participant "+(i+1))+' <button type="button" class="bt g" style="min-height:36px;padding:0 14px;font-size:14px;float:right" data-rm="'+i+'">Remove</button></h3>'+(x.self?'<p class="hint" style="margin:0 0 12px">'+esc(x.name)+", "+esc(x.email)+"</p>":'<div class="row2"><label>Full name<input data-i="'+i+'" data-k="name" value="'+esc(x.name)+'"></label><label>Email<input data-i="'+i+'" data-k="email" type="email" value="'+esc(x.email)+'"></label></div><label>Phone (optional)<input data-i="'+i+'" data-k="phone" type="tel" value="'+esc(x.phone)+'"></label>')+'<label>Why '+(x.self?"do you":"does this person")+' want to take part in this programme?<textarea rows="3" data-i="'+i+'" data-k="why">'+esc(x.why||"")+"</textarea></label></div>"}).join("")
-  +(ps.length<max?'<div class="acts">'+(hasMe?"":'<button type="button" class="bt g" id="me">Add myself</button>')+'<button type="button" class="bt g" id="add">'+(ps.length?"Add another person":"Add someone else")+"</button></div>":"")
-  +'<div class="acts"><button class="bt g" type="button" id="back">Back</button><button class="bt" type="submit">Next</button></div></form>';
  }else{
   var b=S.d.billing,pl=S.d.plan;
   h+='<form id="f3" novalidate><div class="tot"><span>'+esc(pk().label)+", "+S.d.participants.length+" participant"+(S.d.participants.length>1?"s":"")+"<br><small>"+money(pk().price)+" per person</small></span><b>"+money(total())+'</b></div>'
@@ -573,18 +564,15 @@ function go(n){S.step=n;S.err="";S.note="";render();save();window.scrollTo({top:
 function render(){root.innerHTML=view();bind()}
 function bind(){
  var q=function(s){return root.querySelector(s)},on=function(s,e,f){var x=q(s);x&&x.addEventListener(e,f)};
- on("#out","click",function(){api("/logout",{}).then(function(){S.u=null;S.step=0;S.reg=null;render()})});
- root.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){S.mode=b.dataset.m;S.err="";render()}});
- on("#f0","submit",function(e){e.preventDefault();if(S.busy)return;S.busy=true;S.err="";var b={email:v("e"),password:document.getElementById("pw").value};if(S.mode==="signup"){b.name=v("n");b.phone=v("ph");b.country=v("co");S.d.organisation=v("og");S.d.sector=v("sc");S.d.heard=v("hd");S.d.heardOther=v("ho");if(!S.d.organisation||!S.d.sector||!S.d.heard||(S.d.heard==="Other"&&!S.d.heardOther)){S.busy=false;return fail("Please add your organisation, sector and how you heard about Ubuntu.Lab.")}}
-  api(S.mode==="signup"?"/signup":"/login",b).then(function(){return boot(true)}).then(function(){if(S.mode==="signup")save()}).catch(function(x){S.err=x.message;S.busy=false;render()})});
- on("#f1","submit",function(e){e.preventDefault();var p=(q("input[name=pkg]:checked")||{}).value;S.d.package=p||"";if(!p)return fail("Choose how you wish to register.");var m=S.cfg.packages[p],ps=S.d.participants;if(ps.length>m.max)ps.length=m.max;go(2)});
+ on("#out","click",function(){api("/logout",{}).then(function(){toLogin()})});
+ on("#f1","submit",function(e){e.preventDefault();var p=(q("input[name=pkg]:checked")||{}).value,d=S.d;d.package=p||"";d.organisation=v("og");d.sector=v("sc");d.heard=v("hd");d.heardOther=v("ho");var w=v("why");d.why=w;if(!p)return fail("Choose how you wish to register.");if(!d.organisation||!d.sector||!d.heard||(d.heard==="Other"&&!d.heardOther))return fail("Please add your organisation, sector and how you heard about Ubuntu.Lab.");if(!w)return fail("Tell us why you want to take part.");d.participants=[{self:true,name:S.u.name,email:S.u.email,phone:"",why:w}];go(3)});
  root.querySelectorAll("input[name=pkg]").forEach(function(r){r.onchange=function(){S.d.package=r.value}});
  on("#hd","change",function(){var o=v("hd")==="Other",l=document.getElementById("hol");if(l)l.style.display=o?"block":"none"});
  root.querySelectorAll("[data-i]").forEach(function(i){i.oninput=function(){S.d.participants[i.dataset.i][i.dataset.k]=i.value;save()}});
  root.querySelectorAll("[data-rm]").forEach(function(b){b.onclick=function(){S.d.participants.splice(b.dataset.rm,1);render();save()}});
  on("#add","click",function(){S.d.participants.push({name:"",email:"",phone:"",why:""});render();save()});
  on("#me","click",function(){S.d.participants.unshift({self:true,name:S.u.name,email:S.u.email,phone:S.u.phone||"",why:""});render();save()});
- on("#back","click",function(){go(S.step-1)});
+ on("#back","click",function(){go(1)});
  on("#f2","submit",function(e){e.preventDefault();var ok=S.d.participants.every(function(x){return x.name.trim()&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.email.trim())&&(x.why||"").trim()});if(!ok)return fail("Each participant needs a name, a valid email and a reason for taking part.");var m=pk();if(S.d.participants.length<m.min)return fail("This option needs at least "+m.min+" participants.");go(3)});
  root.querySelectorAll("input[name=pm]").forEach(function(r){r.onchange=function(){S.d.billing={name:v("bn"),email:v("be"),country:v("bc")};S.d.plan.mode=r.value;render();save()}});
  on("#ni","change",function(){S.d.billing={name:v("bn"),email:v("be"),country:v("bc")};S.d.plan.n=+v("ni");render();save()});
@@ -598,9 +586,10 @@ function bind(){
 function fail(m){S.err=m;render();var e=root.querySelector(".err");e&&e.scrollIntoView({block:"center",behavior:"smooth"})}
 function finishReturn(){var qs=new URLSearchParams(location.search),tok=qs.get("TransactionToken")||sessionStorage.getItem("uli_tok");
  if(qs.get("cancelled")){history.replaceState(null,"",location.pathname);S.err="Payment was cancelled. Nothing was charged. You can pay when you are ready.";return Promise.resolve()}
- if(!tok)return Promise.resolve();if(!S.u){sessionStorage.setItem("uli_tok",tok);S.note="Sign in to confirm your payment.";S.step=0;return Promise.resolve()}
+ if(!tok)return Promise.resolve();if(!S.u){return Promise.resolve()}
  return api("/verify",{token:tok}).then(function(r){sessionStorage.removeItem("uli_tok");history.replaceState(null,"",location.pathname);S.reg=r.registration||S.reg;if(r.status==="paid")S.note="Payment received. Thank you.";else S.err=r.status==="pending"?"We have not received confirmation of your payment yet. Please wait a moment and refresh this page.":"The payment did not go through. No money was taken. You can try again."}).catch(function(x){S.err=x.message})}
-function boot(after){return Promise.all([S.cfg?0:api("/config").then(function(c){S.cfg=c}),api("/me")]).then(function(r){var m=r[1];S.u=m.user;S.busy=false;S.reg=m.registration||null;if(m.deadline)S.deadline=m.deadline;if(S.u){if(m.draft){S.d=Object.assign(S.d,m.draft.data);S.step=Math.max(1,m.draft.step);if(m.draft.step>1)S.note="Welcome back. We saved your progress."}else if(S.step===0)S.step=1;seed();if(S.step===0)S.step=1}
+function toLogin(){var qs=new URLSearchParams(location.search),tok=qs.get("TransactionToken");if(tok)try{sessionStorage.setItem("uli_tok",tok)}catch(e){}location.replace("/a/login/?next="+encodeURIComponent(location.pathname))}
+function boot(after){return Promise.all([S.cfg?0:api("/config").then(function(c){S.cfg=c}),api("/me")]).then(function(r){var m=r[1];if(!m.user){toLogin();return new Promise(function(){})}S.u=m.user;S.busy=false;S.reg=m.registration||null;if(m.deadline)S.deadline=m.deadline;if(S.u){if(m.draft){S.d=Object.assign(S.d,m.draft.data);S.step=m.draft.step>=2?3:1;if(m.draft.step>1)S.note="Welcome back. We saved your progress."}else if(S.step===0)S.step=1;seed();if(S.step===0)S.step=1}
   return finishReturn()}).then(render)}
 boot().catch(function(){root.innerHTML='<p class="err">We could not load the registration form. Please refresh the page.</p>'});
 })();

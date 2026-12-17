@@ -7,8 +7,8 @@ const now = () => Math.floor(Date.now() / 1000);
 // Package prices per person, in USD. Confirm with ULI before going live.
 const PACKAGES = {
   individual: { label: "Non-profit and individual", price: 1500, min: 1, max: 1 },
-  group: { label: "Corporate or sponsored group (3 or more participants)", price: 1850, min: 3, max: 50 },
-  corporate_single: { label: "Corporate or sponsored individual (fewer than 3 participants)", price: 2100, min: 1, max: 2 },
+  group: { label: "Corporate or sponsored group (3 or more people from your organisation)", price: 1850, min: 1, max: 1 },
+  corporate_single: { label: "Corporate or sponsored individual (fewer than 3 people from your organisation)", price: 2100, min: 1, max: 1 },
 };
 const CURRENCY = "USD";
 const SESSION_DAYS = 30;
@@ -64,6 +64,10 @@ async function verifyToken(env, token) {
 
 // ---- email: uses a Cloudflare send_email binding named EMAIL when present, always logs to outbox
 let ORIGIN = "";
+const otp = () => String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
+async function sendOtp(env, to, first, code) {
+  await mail(env, to, "Your Ubuntu.Lab Institute confirmation code", `Hello ${first},\n\nYour confirmation code is ${code}. It works for 15 minutes.\n\nIf you did not create an account, you can ignore this email.\n\nUbuntu.Lab Institute`);
+}
 async function mail(env, to, subject, body, attach) {
   const r = await env.DB.prepare("INSERT INTO outbox(to_addr,subject,body,created) VALUES(?,?,?,?)").bind(to, subject, body, now()).run();
   try {
@@ -189,12 +193,37 @@ async function api(req, env, url) {
     return json({ countries: (rs.results || []).map(x => ({ country: x.c, count: x.n })) }, 200, { "cache-control": "public, max-age=300" });
   }
   if (path === "/signup" && post) {
-    const email = clean(body.email, 160).toLowerCase(), name = clean(body.name, 120), pw = String(body.password || "");
-    if (!okEmail(email) || !name) return bad("Enter your name and a valid email.");
+    const email = clean(body.email, 160).toLowerCase(), first = clean(body.first, 60), last = clean(body.last, 60), pw = String(body.password || "");
+    if (!first || !last || !okEmail(email)) return bad("Enter your first name, last name and a valid email.");
     if (pw.length < 8) return bad("Use a password of at least 8 characters.");
+    if (pw !== String(body.confirm || "")) return bad("The two passwords do not match.");
     if (await env.DB.prepare("SELECT 1 FROM users WHERE email=?").bind(email).first()) return bad("That email already has an account. Sign in instead.", 409);
-    const salt = rnd(16), hash = await pbkdf2(pw, salt);
-    const r = await env.DB.prepare("INSERT INTO users(email,name,phone,country,salt,hash,created) VALUES(?,?,?,?,?,?,?)").bind(email, name, clean(body.phone, 40), clean(body.country, 80), salt, hash, now()).run();
+    const old = await env.DB.prepare("SELECT created FROM pending WHERE email=?").bind(email).first();
+    if (old && now() - old.created < 30) return bad("A code was just sent. Please wait a moment before trying again.", 429);
+    const salt = rnd(16), hash = await pbkdf2(pw, salt), code = otp();
+    await env.DB.prepare("INSERT OR REPLACE INTO pending(email,name,salt,hash,otp,expires,tries,created) VALUES(?,?,?,?,?,?,0,?)").bind(email, first + " " + last, salt, hash, await sha(code + email), now() + 900, now()).run();
+    await sendOtp(env, email, first, code);
+    return json({ pending: true, email, ...(env.OTP_ON_SCREEN === "1" ? { devCode: code } : {}) });
+  }
+  if (path === "/resend-otp" && post) {
+    const email = clean(body.email, 160).toLowerCase();
+    const row = await env.DB.prepare("SELECT * FROM pending WHERE email=?").bind(email).first();
+    if (!row) return bad("Create your account first.", 404);
+    if (now() - row.created < 30) return bad("A code was just sent. Please wait a moment before trying again.", 429);
+    const code = otp();
+    await env.DB.prepare("UPDATE pending SET otp=?,expires=?,tries=0,created=? WHERE email=?").bind(await sha(code + email), now() + 900, now(), email).run();
+    await sendOtp(env, email, row.name.split(" ")[0], code);
+    return json({ pending: true, email, ...(env.OTP_ON_SCREEN === "1" ? { devCode: code } : {}) });
+  }
+  if (path === "/verify-email" && post) {
+    const email = clean(body.email, 160).toLowerCase(), code = clean(body.code, 12);
+    const row = await env.DB.prepare("SELECT * FROM pending WHERE email=?").bind(email).first();
+    if (!row || row.expires < now()) return bad("That code has expired. Ask for a new one.", 400);
+    if (row.tries >= 5) return bad("Too many wrong codes. Ask for a new one.", 429);
+    if (!same(await sha(code + email), row.otp)) { await env.DB.prepare("UPDATE pending SET tries=tries+1 WHERE email=?").bind(email).run(); return bad("That code is not right.", 400); }
+    if (await env.DB.prepare("SELECT 1 FROM users WHERE email=?").bind(email).first()) return bad("That email already has an account. Sign in instead.", 409);
+    const r = await env.DB.prepare("INSERT INTO users(email,name,phone,country,salt,hash,created) VALUES(?,?,?,?,?,?,?)").bind(email, row.name, "", "", row.salt, row.hash, now()).run();
+    await env.DB.prepare("DELETE FROM pending WHERE email=?").bind(email).run();
     const u = await env.DB.prepare("SELECT * FROM users WHERE id=?").bind(r.meta.last_row_id).first();
     return json({ user: pub(u) }, 200, { "set-cookie": await startSession(env, u.id) });
   }
@@ -204,6 +233,7 @@ async function api(req, env, url) {
     if (recent.c >= 8) return bad("Too many attempts. Try again in 15 minutes.", 429);
     const u = await env.DB.prepare("SELECT * FROM users WHERE email=?").bind(email).first();
     const ok = u && same(await pbkdf2(String(body.password || ""), u.salt), u.hash);
+    if (!u && await env.DB.prepare("SELECT 1 FROM pending WHERE email=?").bind(email).first()) return json({ error: "Please confirm your email first. We can send you a new code.", needsVerify: true, email }, 403);
     if (!ok) { await env.DB.prepare("INSERT INTO attempts(email,at) VALUES(?,?)").bind(email, now()).run(); return bad("Email or password is not right.", 401); }
     return json({ user: pub(u) }, 200, { "set-cookie": await startSession(env, u.id) });
   }

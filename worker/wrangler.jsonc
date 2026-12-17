@@ -7,6 +7,7 @@
   "vars": {
     "PAYMENT_DEADLINE": "2027-02-28",
     "MAIL_FROM": "",
+    "OTP_ON_SCREEN": "1",
     "RETURN_PATH": "/a/programmes/presencing-foundation-programme-2027/register/",
     "MGMT_EMAILS": "info@ubuntulabinstitute.com,aggie@ubuntulabinstitute.com,mariwashuma@gmail.com,aggie.kalungu-banda@presencing.org",
     "ADMIN_EMAILS": "info@ubuntulabinstitute.com,aggie@ubuntulabinstitute.com"

@@ -18,3 +18,11 @@ Without both, emails are only stored in the `outbox` table and nothing is sent.
 ## Payment settings
 `PAYMENT_DEADLINE` in `wrangler.jsonc` (default 2027-02-28) is the date the final payment is due. Instalment dates are spread evenly from today to that date.
 After changing the schema, run the schema file again; it only adds missing tables.
+
+## Sign in and confirmation codes
+
+Sign in and sign up live on `/a/login/`. A new account needs a first name, last name, email and password. A 6 digit code is emailed (via Resend) to confirm the email, then the person is signed in and sent back to the page they came from.
+
+`OTP_ON_SCREEN` in `wrangler.jsonc` is "1" for the test link only. It shows the code on screen because emails are not sent until Resend is set up. Before real use, set it to "" and set `RESEND_API_KEY` and `MAIL_FROM`.
+
+After updating, run the schema again from `worker/` to add the `pending` table (safe to repeat): `npx wrangler d1 execute uli-registrations --remote --file=schema.sql`.
