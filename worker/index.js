@@ -52,8 +52,10 @@ async function dpo(env, xml) {
 }
 async function createToken(env, reg, u, origin) {
   const d = new Date().toISOString().slice(0, 16).replace("T", " ").replace(/-/g, "/");
-  const xml = `<?xml version="1.0" encoding="utf-8"?><API3G><CompanyToken>${xmlEsc(cleanKey(env.DPO_COMPANY_TOKEN))}</CompanyToken><Request>createToken</Request><Transaction><PaymentAmount>${reg.amount.toFixed(2)}</PaymentAmount><PaymentCurrency>${CURRENCY}</PaymentCurrency><CompanyRef>${xmlEsc(reg.ref)}</CompanyRef><RedirectURL>${xmlEsc(origin + env.RETURN_PATH)}</RedirectURL><BackURL>${xmlEsc(origin + env.RETURN_PATH + "?cancelled=1")}</BackURL><CompanyRefUnique>1</CompanyRefUnique><PTL>30</PTL><customerEmail>${xmlEsc(u.email)}</customerEmail><customerFirstName>${xmlEsc(u.name.split(" ")[0])}</customerFirstName><customerLastName>${xmlEsc(u.name.split(" ").slice(1).join(" ") || "-")}</customerLastName></Transaction><Services><Service><ServiceType>${xmlEsc(cleanKey(env.DPO_SERVICE_TYPE))}</ServiceType><ServiceDescription>${xmlEsc("Presencing Foundation Programme 2027, " + reg.ref)}</ServiceDescription><ServiceDate>${d}</ServiceDate></Service></Services></API3G>`;
-  const out = await dpo(env, xml);
+  const nm = String(u.name || "").trim().split(/\s+/), first = nm[0] || "-", last = nm.slice(1).join(" ") || "-";
+  const mk = (cust) => `<?xml version="1.0" encoding="utf-8"?><API3G><CompanyToken>${xmlEsc(cleanKey(env.DPO_COMPANY_TOKEN))}</CompanyToken><Request>createToken</Request><Transaction><PaymentAmount>${reg.amount.toFixed(2)}</PaymentAmount><PaymentCurrency>${CURRENCY}</PaymentCurrency><CompanyRef>${xmlEsc(reg.ref)}</CompanyRef><RedirectURL>${xmlEsc(origin + env.RETURN_PATH)}</RedirectURL><BackURL>${xmlEsc(origin + env.RETURN_PATH + "?cancelled=1")}</BackURL><CompanyRefUnique>1</CompanyRefUnique><PTL>30</PTL>${cust ? `<customerFirstName>${xmlEsc(first)}</customerFirstName><customerLastName>${xmlEsc(last)}</customerLastName><customerEmail>${xmlEsc(u.email)}</customerEmail>` : ""}</Transaction><Services><Service><ServiceType>${xmlEsc(cleanKey(env.DPO_SERVICE_TYPE))}</ServiceType><ServiceDescription>${xmlEsc("Presencing Foundation Programme 2027, " + reg.ref)}</ServiceDescription><ServiceDate>${d}</ServiceDate></Service></Services></API3G>`;
+  let out = await dpo(env, mk(true));
+  if (tag(out, "Result") === "804") out = await dpo(env, mk(false));
   if (tag(out, "Result") !== "000") throw new Error("DPO createToken " + tag(out, "Result") + " " + tag(out, "ResultExplanation"));
   return { token: tag(out, "TransToken"), ref: tag(out, "TransRef") };
 }
