@@ -6,7 +6,7 @@
   "d1_databases": [{ "binding": "DB", "database_name": "uli-registrations", "database_id": "5716c304-b913-455a-8bbc-43be7ac224e5" }],
   "vars": {
     "PAYMENT_DEADLINE": "2027-02-28",
-    "MAIL_FROM": "",
+    "MAIL_FROM": "onboarding@resend.dev",
     "OTP_ON_SCREEN": "1",
     "RETURN_PATH": "/a/programmes/presencing-foundation-programme-2027/register/",
     "MGMT_EMAILS": "info@ubuntulabinstitute.com,aggie@ubuntulabinstitute.com,mariwashuma@gmail.com,aggie.kalungu-banda@presencing.org",

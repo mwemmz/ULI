@@ -507,6 +507,9 @@ button.tlb{border:0;padding:0;font:inherit;cursor:pointer;background-color:trans
 .rg table{border-collapse:collapse;width:100%;font-size:15px}.rg th,.rg td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(43,27,26,.15);vertical-align:top}.rg th{font-weight:600;background:rgba(169,29,34,.06)}.rg .tw{overflow-x:auto}.rg h3{margin:0 0 14px;font-size:22px}
 @media(max-width:620px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rg textarea:focus{outline:3px solid rgba(169,29,34,.3);border-color:#A91D22}
+
+.rg input.bad,.rg select.bad,.rg textarea.bad{border-color:#A91D22;background:#fff7f7}
+.rg .fe{display:block;margin-top:6px;font-size:15px;font-weight:400;color:#7d1216}
 </style><div class="rg"><div id="rg"><p class="sub">Loading the registration form.</p></div><noscript><p class="err">Registration needs JavaScript. Please turn it on or write to info@ubuntulabinstitute.com.</p></noscript></div><script>(function(){
 var root=document.getElementById("rg"),A="/api",S={u:null,step:0,d:{package:"",heard:"",heardOther:"",organisation:"",sector:"",participants:[],billing:{name:"",email:"",country:""},plan:{mode:"full",n:3}},cfg:null,reg:null,deadline:"2027-02-28",mode:"signup",err:"",note:"",busy:false,saved:""};
 var HEARD=["","Social media","Email or newsletter","A colleague or friend","The Ubuntu.Lab website","Other"];
@@ -561,12 +564,24 @@ function dash(){var r=S.reg,paid=r.status==="paid",st={registered:"Seat saved",p
  +(r.invoices.length?'<p class="hint">Invoice sent to '+r.invoices.map(function(x){return esc(x.to_email)}).join(", ")+".</p>":"")}
  return h+'<div class="acts"><a class="bt g" style="display:inline-flex;align-items:center;text-decoration:none" href="/a/programmes/">Back to programmes</a></div>'}
 function go(n){S.step=n;S.err="";S.note="";render();save();window.scrollTo({top:root.getBoundingClientRect().top+scrollY-120,behavior:"smooth"})}
+var EM=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+var RULE={pkg:function(){return document.querySelector("#f1 input[name=pkg]:checked")?"":"Choose how you wish to register."},
+ og:function(){return v("og")?"":"Enter your organisation."},sc:function(){return v("sc")?"":"Enter your sector."},
+ hd:function(){return v("hd")?"":"Choose how you heard about Ubuntu.Lab."},
+ ho:function(){return v("hd")==="Other"&&!v("ho")?"Tell us how you heard about us.":""},
+ why:function(){return v("why")?"":"Tell us why you want to take part."},
+ bn:function(){return v("bn").length>1?"":"Enter the billing name."},
+ be:function(){var x=v("be");return !x?"Enter a billing email.":EM.test(x)?"":"Enter a valid email, like name@example.com."},
+ bc:function(){return /[A-Za-z\u00C0-\u024F]{2}/.test(v("bc"))?"":"Enter your country."}};
+function mark(id,m){var el=id==="pkg"?root.querySelector("input[name=pkg]"):document.getElementById(id);if(!el)return;var host=id==="pkg"?el.closest("fieldset"):el.parentNode,o=host.querySelector(":scope > .fe");if(o)o.remove();el.classList.toggle("bad",!!m&&id!=="pkg");if(m){var s=document.createElement("span");s.className="fe";s.id="fe-"+id;s.textContent=m;host.appendChild(s);el.setAttribute("aria-invalid","true");el.setAttribute("aria-describedby",s.id)}else el.removeAttribute("aria-invalid")}
+function check(ids){var first="";ids.forEach(function(i){if(!RULE[i]||(i==="ho"&&!document.getElementById("ho")))return;var m=RULE[i]();mark(i,m);if(m&&!first)first=i});if(first){var el=first==="pkg"?root.querySelector("input[name=pkg]"):document.getElementById(first);if(el){el.scrollIntoView({block:"center",behavior:"smooth"});el.focus({preventScroll:true})}}return first}
+function live(){Object.keys(RULE).forEach(function(i){var el=i==="pkg"?null:document.getElementById(i);if(!el)return;el.addEventListener("blur",function(){mark(i,RULE[i]())});var ev=function(){if(el.getAttribute("aria-invalid"))mark(i,RULE[i]())};el.addEventListener("input",ev);el.addEventListener("change",ev)})}
 function render(){root.innerHTML=view();bind()}
 function bind(){
  var q=function(s){return root.querySelector(s)},on=function(s,e,f){var x=q(s);x&&x.addEventListener(e,f)};
  on("#out","click",function(){api("/logout",{}).then(function(){toLogin()})});
- on("#f1","submit",function(e){e.preventDefault();var p=(q("input[name=pkg]:checked")||{}).value,d=S.d;d.package=p||"";d.organisation=v("og");d.sector=v("sc");d.heard=v("hd");d.heardOther=v("ho");var w=v("why");d.why=w;if(!p)return fail("Choose how you wish to register.");if(!d.organisation||!d.sector||!d.heard||(d.heard==="Other"&&!d.heardOther))return fail("Please add your organisation, sector and how you heard about Ubuntu.Lab.");if(!w)return fail("Tell us why you want to take part.");d.participants=[{self:true,name:S.u.name,email:S.u.email,phone:"",why:w}];go(3)});
- root.querySelectorAll("input[name=pkg]").forEach(function(r){r.onchange=function(){S.d.package=r.value}});
+ on("#f1","submit",function(e){e.preventDefault();if(check(["pkg","og","sc","hd","ho","why"]))return;var p=(q("input[name=pkg]:checked")||{}).value,d=S.d;d.package=p;d.organisation=v("og");d.sector=v("sc");d.heard=v("hd");d.heardOther=v("ho");var w=v("why");d.why=w;d.participants=[{self:true,name:S.u.name,email:S.u.email,phone:"",why:w}];go(3)});
+ root.querySelectorAll("input[name=pkg]").forEach(function(r){r.onchange=function(){S.d.package=r.value;mark("pkg","")}});
  on("#hd","change",function(){var o=v("hd")==="Other",l=document.getElementById("hol");if(l)l.style.display=o?"block":"none"});
  root.querySelectorAll("[data-i]").forEach(function(i){i.oninput=function(){S.d.participants[i.dataset.i][i.dataset.k]=i.value;save()}});
  root.querySelectorAll("[data-rm]").forEach(function(b){b.onclick=function(){S.d.participants.splice(b.dataset.rm,1);render();save()}});
@@ -576,7 +591,8 @@ function bind(){
  on("#f2","submit",function(e){e.preventDefault();var ok=S.d.participants.every(function(x){return x.name.trim()&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.email.trim())&&(x.why||"").trim()});if(!ok)return fail("Each participant needs a name, a valid email and a reason for taking part.");var m=pk();if(S.d.participants.length<m.min)return fail("This option needs at least "+m.min+" participants.");go(3)});
  root.querySelectorAll("input[name=pm]").forEach(function(r){r.onchange=function(){S.d.billing={name:v("bn"),email:v("be"),country:v("bc")};S.d.plan.mode=r.value;render();save()}});
  on("#ni","change",function(){S.d.billing={name:v("bn"),email:v("be"),country:v("bc")};S.d.plan.n=+v("ni");render();save()});
- on("#f3","submit",function(e){e.preventDefault();S.d.billing={name:v("bn"),email:v("be"),country:v("bc")};if(!S.d.billing.name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.d.billing.email))return fail("Billing name and a valid billing email are required.");
+ live();
+ on("#f3","submit",function(e){e.preventDefault();S.d.billing={name:v("bn"),email:v("be"),country:v("bc")};if(check(["bn","be","bc"]))return;
   S.busy=true;S.err="";render();api("/register",{data:S.d}).then(function(r){S.reg=r.registration;S.busy=false;S.note="";render();window.scrollTo({top:root.getBoundingClientRect().top+scrollY-120,behavior:"smooth"})}).catch(function(x){S.busy=false;S.err=x.message;render()})});
  root.querySelectorAll("[data-pay]").forEach(function(b){b.onclick=function(){b.disabled=true;api("/pay",{payment_id:+b.dataset.pay}).then(function(r){location.href=r.url}).catch(function(x){S.err=x.message;render()})}});
  on("#fp","submit",function(e){e.preventDefault();var f=document.getElementById("pf").files[0];if(!f)return fail("Choose a file to upload.");if(f.size>1000000)return fail("That file is too large. Please keep it under 1 MB.");var rd=new FileReader();rd.onload=function(){var d=String(rd.result).split(",")[1]||"";api("/proof",{filename:f.name,mime:f.type,data:d,note:v("pn")}).then(function(r){S.reg=r.registration;S.note="Thank you. We have received your proof of payment and will confirm it shortly.";S.err="";render()}).catch(function(x){fail(x.message)})};rd.readAsDataURL(f)});

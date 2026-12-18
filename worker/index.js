@@ -44,6 +44,7 @@ async function startSession(env, uid) {
 
 // ---- DPO Pay by Network (API v6, XML)
 const xmlEsc = (s) => String(s).replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" }[c]));
+const cleanKey = (v) => String(v == null ? "" : v).replace(/[\s"'\u200b-\u200f\ufeff]/g, "");
 const tag = (x, t) => (new RegExp(`<${t}>([\\s\\S]*?)</${t}>`).exec(x) || [])[1] || "";
 async function dpo(env, xml) {
   const r = await fetch(env.DPO_API || "https://secure.3gdirectpay.com/API/v6/", { method: "POST", headers: { "content-type": "application/xml" }, body: xml });
@@ -51,13 +52,13 @@ async function dpo(env, xml) {
 }
 async function createToken(env, reg, u, origin) {
   const d = new Date().toISOString().slice(0, 16).replace("T", " ").replace(/-/g, "/");
-  const xml = `<?xml version="1.0" encoding="utf-8"?><API3G><CompanyToken>${xmlEsc(env.DPO_COMPANY_TOKEN)}</CompanyToken><Request>createToken</Request><Transaction><PaymentAmount>${reg.amount.toFixed(2)}</PaymentAmount><PaymentCurrency>${CURRENCY}</PaymentCurrency><CompanyRef>${xmlEsc(reg.ref)}</CompanyRef><RedirectURL>${xmlEsc(origin + env.RETURN_PATH)}</RedirectURL><BackURL>${xmlEsc(origin + env.RETURN_PATH + "?cancelled=1")}</BackURL><CompanyRefUnique>1</CompanyRefUnique><PTL>30</PTL><customerEmail>${xmlEsc(u.email)}</customerEmail><customerFirstName>${xmlEsc(u.name.split(" ")[0])}</customerFirstName><customerLastName>${xmlEsc(u.name.split(" ").slice(1).join(" ") || "-")}</customerLastName></Transaction><Services><Service><ServiceType>${xmlEsc(env.DPO_SERVICE_TYPE)}</ServiceType><ServiceDescription>${xmlEsc("Presencing Foundation Programme 2027, " + reg.ref)}</ServiceDescription><ServiceDate>${d}</ServiceDate></Service></Services></API3G>`;
+  const xml = `<?xml version="1.0" encoding="utf-8"?><API3G><CompanyToken>${xmlEsc(cleanKey(env.DPO_COMPANY_TOKEN))}</CompanyToken><Request>createToken</Request><Transaction><PaymentAmount>${reg.amount.toFixed(2)}</PaymentAmount><PaymentCurrency>${CURRENCY}</PaymentCurrency><CompanyRef>${xmlEsc(reg.ref)}</CompanyRef><RedirectURL>${xmlEsc(origin + env.RETURN_PATH)}</RedirectURL><BackURL>${xmlEsc(origin + env.RETURN_PATH + "?cancelled=1")}</BackURL><CompanyRefUnique>1</CompanyRefUnique><PTL>30</PTL><customerEmail>${xmlEsc(u.email)}</customerEmail><customerFirstName>${xmlEsc(u.name.split(" ")[0])}</customerFirstName><customerLastName>${xmlEsc(u.name.split(" ").slice(1).join(" ") || "-")}</customerLastName></Transaction><Services><Service><ServiceType>${xmlEsc(cleanKey(env.DPO_SERVICE_TYPE))}</ServiceType><ServiceDescription>${xmlEsc("Presencing Foundation Programme 2027, " + reg.ref)}</ServiceDescription><ServiceDate>${d}</ServiceDate></Service></Services></API3G>`;
   const out = await dpo(env, xml);
   if (tag(out, "Result") !== "000") throw new Error("DPO createToken " + tag(out, "Result") + " " + tag(out, "ResultExplanation"));
   return { token: tag(out, "TransToken"), ref: tag(out, "TransRef") };
 }
 async function verifyToken(env, token) {
-  const xml = `<?xml version="1.0" encoding="utf-8"?><API3G><CompanyToken>${xmlEsc(env.DPO_COMPANY_TOKEN)}</CompanyToken><Request>verifyToken</Request><TransactionToken>${xmlEsc(token)}</TransactionToken></API3G>`;
+  const xml = `<?xml version="1.0" encoding="utf-8"?><API3G><CompanyToken>${xmlEsc(cleanKey(env.DPO_COMPANY_TOKEN))}</CompanyToken><Request>verifyToken</Request><TransactionToken>${xmlEsc(token)}</TransactionToken></API3G>`;
   const out = await dpo(env, xml);
   return { code: tag(out, "Result"), explanation: tag(out, "ResultExplanation"), amount: parseFloat(tag(out, "TransactionAmount")) || 0, currency: tag(out, "TransactionCurrency"), ref: tag(out, "CompanyRef") };
 }
@@ -314,7 +315,7 @@ async function api(req, env, url) {
     if (pay.status === "paid") return bad("That payment is already made.");
     const cref = `${reg.ref}-${pay.seq}-${rnd(2)}`;
     let t;
-    try { t = await createToken(env, { ref: cref, amount: pay.amount }, u, url.origin); } catch (e) { console.log(String(e)); return bad("We could not start the payment. Please try again in a moment.", 502); }
+    try { t = await createToken(env, { ref: cref, amount: pay.amount }, u, url.origin); } catch (e) { console.log(String(e)); return bad(env.OTP_ON_SCREEN === "1" ? "Test mode: " + String((e && e.message) || e) : "We could not start the payment. Please try again in a moment.", 502); }
     await env.DB.prepare("UPDATE payments SET trans_token=?,cref=?,status='due' WHERE id=?").bind(t.token, cref, pay.id).run();
     return json({ url: (env.DPO_PAY_URL || "https://secure.3gdirectpay.com/payv3.php") + "?ID=" + encodeURIComponent(t.token) });
   }
