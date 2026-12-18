@@ -43,8 +43,8 @@ async function startSession(env, uid) {
 }
 
 // ---- DPO Pay by Network (API v6, XML)
-const xmlEsc = (s) => String(s).replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" }[c]));
-const cleanKey = (v) => String(v == null ? "" : v).replace(/[\s"'\u200b-\u200f\ufeff]/g, "");
+const xmlEsc = (s) => String(s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g, "").replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" }[c]));
+const cleanKey = (v) => String(v == null ? "" : v).replace(/[^A-Za-z0-9-]/g, "");
 const tag = (x, t) => (new RegExp(`<${t}>([\\s\\S]*?)</${t}>`).exec(x) || [])[1] || "";
 async function dpo(env, xml) {
   const r = await fetch(env.DPO_API || "https://secure.3gdirectpay.com/API/v6/", { method: "POST", headers: { "content-type": "application/xml" }, body: xml });
@@ -56,7 +56,7 @@ async function createToken(env, reg, u, origin) {
   const mk = (cust) => `<?xml version="1.0" encoding="utf-8"?><API3G><CompanyToken>${xmlEsc(cleanKey(env.DPO_COMPANY_TOKEN))}</CompanyToken><Request>createToken</Request><Transaction><PaymentAmount>${reg.amount.toFixed(2)}</PaymentAmount><PaymentCurrency>${CURRENCY}</PaymentCurrency><CompanyRef>${xmlEsc(reg.ref)}</CompanyRef><RedirectURL>${xmlEsc(origin + env.RETURN_PATH)}</RedirectURL><BackURL>${xmlEsc(origin + env.RETURN_PATH + "?cancelled=1")}</BackURL><CompanyRefUnique>1</CompanyRefUnique><PTL>30</PTL>${cust ? `<customerFirstName>${xmlEsc(first)}</customerFirstName><customerLastName>${xmlEsc(last)}</customerLastName><customerEmail>${xmlEsc(u.email)}</customerEmail>` : ""}</Transaction><Services><Service><ServiceType>${xmlEsc(cleanKey(env.DPO_SERVICE_TYPE))}</ServiceType><ServiceDescription>${xmlEsc("Presencing Foundation Programme 2027, " + reg.ref)}</ServiceDescription><ServiceDate>${d}</ServiceDate></Service></Services></API3G>`;
   let out = await dpo(env, mk(true));
   if (tag(out, "Result") === "804") out = await dpo(env, mk(false));
-  if (tag(out, "Result") !== "000") throw new Error("DPO createToken " + tag(out, "Result") + " " + tag(out, "ResultExplanation"));
+  if (tag(out, "Result") !== "000") throw new Error("DPO createToken " + tag(out, "Result") + " " + tag(out, "ResultExplanation") + " (token " + String(env.DPO_COMPANY_TOKEN || "").length + "/" + cleanKey(env.DPO_COMPANY_TOKEN).length + " chars, service " + String(env.DPO_SERVICE_TYPE || "").length + "/" + cleanKey(env.DPO_SERVICE_TYPE).length + " chars)");
   return { token: tag(out, "TransToken"), ref: tag(out, "TransRef") };
 }
 async function verifyToken(env, token) {
